@@ -1,0 +1,959 @@
+warning: structure field `LowPart` should have a snake case name
+  --> src\win.rs:17:23
+   |
+17 | pub struct LUID { pub LowPart: u32, pub HighPart: i32 }
+   |                       ^^^^^^^ help: convert the identifier to snake case: `low_part`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `HighPart` should have a snake case name
+  --> src\win.rs:17:41
+   |
+17 | pub struct LUID { pub LowPart: u32, pub HighPart: i32 }
+   |                                         ^^^^^^^^ help: convert the identifier to snake case: `high_part`
+
+warning: structure field `Luid` should have a snake case name
+  --> src\win.rs:21:38
+   |
+21 | pub struct LUID_AND_ATTRIBUTES { pub Luid: LUID, pub Attributes: u32 }
+   |                                      ^^^^ help: convert the identifier to snake case: `luid`
+
+warning: structure field `Attributes` should have a snake case name
+  --> src\win.rs:21:54
+   |
+21 | pub struct LUID_AND_ATTRIBUTES { pub Luid: LUID, pub Attributes: u32 }
+   |                                                      ^^^^^^^^^^ help: convert the identifier to snake case: `attributes`
+
+warning: structure field `PrivilegeCount` should have a snake case name
+  --> src\win.rs:25:35
+   |
+25 | pub struct TOKEN_PRIVILEGES { pub PrivilegeCount: u32, pub Privileges: [LUID_AND_ATTRIBUTES; 1] }
+   |                                   ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `privilege_count`
+
+warning: structure field `Privileges` should have a snake case name
+  --> src\win.rs:25:60
+   |
+25 | pub struct TOKEN_PRIVILEGES { pub PrivilegeCount: u32, pub Privileges: [LUID_AND_ATTRIBUTES; 1] }
+   |                                                            ^^^^^^^^^^ help: convert the identifier to snake case: `privileges`
+
+warning: structure field `dwLength` should have a snake case name
+  --> src\win.rs:30:9
+   |
+30 |     pub dwLength: u32, pub dwMemoryLoad: u32,
+   |         ^^^^^^^^ help: convert the identifier to snake case: `dw_length`
+
+warning: structure field `dwMemoryLoad` should have a snake case name
+  --> src\win.rs:30:28
+   |
+30 |     pub dwLength: u32, pub dwMemoryLoad: u32,
+   |                            ^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_memory_load`
+
+warning: structure field `ullTotalPhys` should have a snake case name
+  --> src\win.rs:31:9
+   |
+31 |     pub ullTotalPhys: u64, pub ullAvailPhys: u64,
+   |         ^^^^^^^^^^^^ help: convert the identifier to snake case: `ull_total_phys`
+
+warning: structure field `ullAvailPhys` should have a snake case name
+  --> src\win.rs:31:32
+   |
+31 |     pub ullTotalPhys: u64, pub ullAvailPhys: u64,
+   |                                ^^^^^^^^^^^^ help: convert the identifier to snake case: `ull_avail_phys`
+
+warning: structure field `ullTotalPageFile` should have a snake case name
+  --> src\win.rs:32:9
+   |
+32 |     pub ullTotalPageFile: u64, pub ullAvailPageFile: u64,
+   |         ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `ull_total_page_file`
+
+warning: structure field `ullAvailPageFile` should have a snake case name
+  --> src\win.rs:32:36
+   |
+32 |     pub ullTotalPageFile: u64, pub ullAvailPageFile: u64,
+   |                                    ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `ull_avail_page_file`
+
+warning: structure field `ullTotalVirtual` should have a snake case name
+  --> src\win.rs:33:9
+   |
+33 |     pub ullTotalVirtual: u64, pub ullAvailVirtual: u64,
+   |         ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `ull_total_virtual`
+
+warning: structure field `ullAvailVirtual` should have a snake case name
+  --> src\win.rs:33:35
+   |
+33 |     pub ullTotalVirtual: u64, pub ullAvailVirtual: u64,
+   |                                   ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `ull_avail_virtual`
+
+warning: structure field `ullAvailExtendedVirtual` should have a snake case name
+  --> src\win.rs:34:9
+   |
+34 |     pub ullAvailExtendedVirtual: u64,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `ull_avail_extended_virtual`
+
+warning: structure field `PageFaultCount` should have a snake case name
+  --> src\win.rs:40:22
+   |
+40 |     pub cb: u32, pub PageFaultCount: u32,
+   |                      ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `page_fault_count`
+
+warning: structure field `PeakWorkingSetSize` should have a snake case name
+  --> src\win.rs:41:9
+   |
+41 |     pub PeakWorkingSetSize: usize, pub WorkingSetSize: usize,
+   |         ^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `peak_working_set_size`
+
+warning: structure field `WorkingSetSize` should have a snake case name
+  --> src\win.rs:41:40
+   |
+41 |     pub PeakWorkingSetSize: usize, pub WorkingSetSize: usize,
+   |                                        ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `working_set_size`
+
+warning: structure field `QuotaPeakPagedPoolUsage` should have a snake case name
+  --> src\win.rs:42:9
+   |
+42 |     pub QuotaPeakPagedPoolUsage: usize, pub QuotaPagedPoolUsage: usize,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `quota_peak_paged_pool_usage`
+
+warning: structure field `QuotaPagedPoolUsage` should have a snake case name
+  --> src\win.rs:42:45
+   |
+42 |     pub QuotaPeakPagedPoolUsage: usize, pub QuotaPagedPoolUsage: usize,
+   |                                             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `quota_paged_pool_usage`
+
+warning: structure field `QuotaPeakNonPagedPoolUsage` should have a snake case name
+  --> src\win.rs:43:9
+   |
+43 |     pub QuotaPeakNonPagedPoolUsage: usize, pub QuotaNonPagedPoolUsage: usize,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `quota_peak_non_paged_pool_usage`
+
+warning: structure field `QuotaNonPagedPoolUsage` should have a snake case name
+  --> src\win.rs:43:48
+   |
+43 |     pub QuotaPeakNonPagedPoolUsage: usize, pub QuotaNonPagedPoolUsage: usize,
+   |                                                ^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `quota_non_paged_pool_usage`
+
+warning: structure field `PagefileUsage` should have a snake case name
+  --> src\win.rs:44:9
+   |
+44 |     pub PagefileUsage: usize, pub PeakPagefileUsage: usize,
+   |         ^^^^^^^^^^^^^ help: convert the identifier to snake case: `pagefile_usage`
+
+warning: structure field `PeakPagefileUsage` should have a snake case name
+  --> src\win.rs:44:35
+   |
+44 |     pub PagefileUsage: usize, pub PeakPagefileUsage: usize,
+   |                                   ^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `peak_pagefile_usage`
+
+warning: structure field `CommitTotal` should have a snake case name
+  --> src\win.rs:51:9
+   |
+51 |     pub CommitTotal: usize, pub CommitLimit: usize, pub CommitPeak: usize,
+   |         ^^^^^^^^^^^ help: convert the identifier to snake case: `commit_total`
+
+warning: structure field `CommitLimit` should have a snake case name
+  --> src\win.rs:51:33
+   |
+51 |     pub CommitTotal: usize, pub CommitLimit: usize, pub CommitPeak: usize,
+   |                                 ^^^^^^^^^^^ help: convert the identifier to snake case: `commit_limit`
+
+warning: structure field `CommitPeak` should have a snake case name
+  --> src\win.rs:51:57
+   |
+51 |     pub CommitTotal: usize, pub CommitLimit: usize, pub CommitPeak: usize,
+   |                                                         ^^^^^^^^^^ help: convert the identifier to snake case: `commit_peak`
+
+warning: structure field `PhysicalTotal` should have a snake case name
+  --> src\win.rs:52:9
+   |
+52 |     pub PhysicalTotal: usize, pub PhysicalAvailable: usize, pub SystemCache: usize,
+   |         ^^^^^^^^^^^^^ help: convert the identifier to snake case: `physical_total`
+
+warning: structure field `PhysicalAvailable` should have a snake case name
+  --> src\win.rs:52:35
+   |
+52 |     pub PhysicalTotal: usize, pub PhysicalAvailable: usize, pub SystemCache: usize,
+   |                                   ^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `physical_available`
+
+warning: structure field `SystemCache` should have a snake case name
+  --> src\win.rs:52:65
+   |
+52 |     pub PhysicalTotal: usize, pub PhysicalAvailable: usize, pub SystemCache: usize,
+   |                                                                 ^^^^^^^^^^^ help: convert the identifier to snake case: `system_cache`
+
+warning: structure field `KernelTotal` should have a snake case name
+  --> src\win.rs:53:9
+   |
+53 |     pub KernelTotal: usize, pub KernelPaged: usize, pub KernelNonpaged: usize,
+   |         ^^^^^^^^^^^ help: convert the identifier to snake case: `kernel_total`
+
+warning: structure field `KernelPaged` should have a snake case name
+  --> src\win.rs:53:33
+   |
+53 |     pub KernelTotal: usize, pub KernelPaged: usize, pub KernelNonpaged: usize,
+   |                                 ^^^^^^^^^^^ help: convert the identifier to snake case: `kernel_paged`
+
+warning: structure field `KernelNonpaged` should have a snake case name
+  --> src\win.rs:53:57
+   |
+53 |     pub KernelTotal: usize, pub KernelPaged: usize, pub KernelNonpaged: usize,
+   |                                                         ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `kernel_nonpaged`
+
+warning: structure field `PageSize` should have a snake case name
+  --> src\win.rs:54:9
+   |
+54 |     pub PageSize: usize, pub HandleCount: u32, pub ProcessCount: u32, pub ThreadCount: u32,
+   |         ^^^^^^^^ help: convert the identifier to snake case: `page_size`
+
+warning: structure field `HandleCount` should have a snake case name
+  --> src\win.rs:54:30
+   |
+54 |     pub PageSize: usize, pub HandleCount: u32, pub ProcessCount: u32, pub ThreadCount: u32,
+   |                              ^^^^^^^^^^^ help: convert the identifier to snake case: `handle_count`
+
+warning: structure field `ProcessCount` should have a snake case name
+  --> src\win.rs:54:52
+   |
+54 |     pub PageSize: usize, pub HandleCount: u32, pub ProcessCount: u32, pub ThreadCount: u32,
+   |                                                    ^^^^^^^^^^^^ help: convert the identifier to snake case: `process_count`
+
+warning: structure field `ThreadCount` should have a snake case name
+  --> src\win.rs:54:75
+   |
+54 |     pub PageSize: usize, pub HandleCount: u32, pub ProcessCount: u32, pub ThreadCount: u32,
+   |                                                                           ^^^^^^^^^^^ help: convert the identifier to snake case: `thread_count`
+
+warning: structure field `wYear` should have a snake case name
+  --> src\win.rs:60:9
+   |
+60 |     pub wYear: u16, pub wMonth: u16, pub wDayOfWeek: u16, pub wDay: u16,
+   |         ^^^^^ help: convert the identifier to snake case: `w_year`
+
+warning: structure field `wMonth` should have a snake case name
+  --> src\win.rs:60:25
+   |
+60 |     pub wYear: u16, pub wMonth: u16, pub wDayOfWeek: u16, pub wDay: u16,
+   |                         ^^^^^^ help: convert the identifier to snake case: `w_month`
+
+warning: structure field `wDayOfWeek` should have a snake case name
+  --> src\win.rs:60:42
+   |
+60 |     pub wYear: u16, pub wMonth: u16, pub wDayOfWeek: u16, pub wDay: u16,
+   |                                          ^^^^^^^^^^ help: convert the identifier to snake case: `w_day_of_week`
+
+warning: structure field `wDay` should have a snake case name
+  --> src\win.rs:60:63
+   |
+60 |     pub wYear: u16, pub wMonth: u16, pub wDayOfWeek: u16, pub wDay: u16,
+   |                                                               ^^^^ help: convert the identifier to snake case: `w_day`
+
+warning: structure field `wHour` should have a snake case name
+  --> src\win.rs:61:9
+   |
+61 |     pub wHour: u16, pub wMinute: u16, pub wSecond: u16, pub wMilliseconds: u16,
+   |         ^^^^^ help: convert the identifier to snake case: `w_hour`
+
+warning: structure field `wMinute` should have a snake case name
+  --> src\win.rs:61:25
+   |
+61 |     pub wHour: u16, pub wMinute: u16, pub wSecond: u16, pub wMilliseconds: u16,
+   |                         ^^^^^^^ help: convert the identifier to snake case: `w_minute`
+
+warning: structure field `wSecond` should have a snake case name
+  --> src\win.rs:61:43
+   |
+61 |     pub wHour: u16, pub wMinute: u16, pub wSecond: u16, pub wMilliseconds: u16,
+   |                                           ^^^^^^^ help: convert the identifier to snake case: `w_second`
+
+warning: structure field `wMilliseconds` should have a snake case name
+  --> src\win.rs:61:61
+   |
+61 |     pub wHour: u16, pub wMinute: u16, pub wSecond: u16, pub wMilliseconds: u16,
+   |                                                             ^^^^^^^^^^^^^ help: convert the identifier to snake case: `w_milliseconds`
+
+warning: `rammap-rs` (lib) generated 45 warnings
+warning: unused import: `Palette`
+ --> src\bin\gui\view.rs:4:26
+  |
+4 | use super::theme::{self, Palette};
+  |                          ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary `unsafe` block
+   --> src\bin\gui\gfx.rs:410:9
+    |
+410 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src\bin\gui\view.rs:145:13
+    |
+145 |         let mut d = match Draw::new(hdc, self.fonts, pal, self.scale, self.dark) {
+    |             ----^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable `end` is assigned to, but never used
+  --> src\bin\gui\sections.rs:75:13
+   |
+75 |         let mut end = self.table(d, hits, table, &cols, &rows, 30, 0, None);
+   |             ^^^^^^^
+   |
+   = note: consider using `_end` instead
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `end` is never read
+  --> src\bin\gui\sections.rs:76:9
+   |
+76 |         end += d.px(4.0);
+   |         ^^^^^^^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `WM_RBUTTONUP` is never used
+  --> src\bin\gui\main.rs:35:7
+   |
+35 | const WM_RBUTTONUP: u32 = 0x0205;
+   |       ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `MARGINS` is never constructed
+   --> src\bin\gui\main.rs:105:8
+    |
+105 | struct MARGINS { l: i32, t: i32, r: i32, b: i32 }
+    |        ^^^^^^^
+
+warning: function `IsWindowVisible` is never used
+   --> src\bin\gui\main.rs:139:8
+    |
+139 |     fn IsWindowVisible(hwnd: isize) -> i32;
+    |        ^^^^^^^^^^^^^^^
+
+warning: function `SendMessageW` is never used
+   --> src\bin\gui\main.rs:146:8
+    |
+146 |     fn SendMessageW(hwnd: isize, msg: u32, wp: usize, lp: isize) -> isize;
+    |        ^^^^^^^^^^^^
+
+warning: function `SetFocus` is never used
+   --> src\bin\gui\main.rs:162:8
+    |
+162 |     fn SetFocus(hwnd: isize) -> isize;
+    |        ^^^^^^^^
+
+warning: function `MessageBoxW` is never used
+   --> src\bin\gui\main.rs:171:8
+    |
+171 |     fn MessageBoxW(hwnd: isize, text: *const u16, cap: *const u16, ty: u32) -> i32;
+    |        ^^^^^^^^^^^
+
+warning: function `DrawIconEx` is never used
+   --> src\bin\gui\main.rs:178:8
+    |
+178 |     fn DrawIconEx(hdc: isize, x: i32, y: i32, icon: isize, cx: i32, cy: i32, step: u32, brush: isize, flags: u32) -> i32;
+    |        ^^^^^^^^^^
+
+warning: function `DwmExtendFrameIntoClientArea` is never used
+   --> src\bin\gui\main.rs:205:8
+    |
+205 |     fn DwmExtendFrameIntoClientArea(hwnd: isize, margins: *const MARGINS) -> i32;
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `ROW_H` is never used
+   --> src\bin\gui\theme.rs:100:11
+    |
+100 | pub const ROW_H: i32 = 28;
+    |           ^^^^^
+
+warning: constant `SECTION_SUBS` is never used
+   --> src\bin\gui\theme.rs:114:11
+    |
+114 | pub const SECTION_SUBS: [&str; 7] = [
+    |           ^^^^^^^^^^^^
+
+warning: function `GdipCreatePath` is never used
+   --> src\bin\gui\gfx.rs:142:8
+    |
+142 |     fn GdipCreatePath(fill_mode: i32, path: *mut *mut c_void) -> i32;
+    |        ^^^^^^^^^^^^^^
+
+warning: function `GdipDeletePath` is never used
+   --> src\bin\gui\gfx.rs:143:8
+    |
+143 |     fn GdipDeletePath(path: *mut c_void) -> i32;
+    |        ^^^^^^^^^^^^^^
+
+warning: function `GdipAddPathArc` is never used
+   --> src\bin\gui\gfx.rs:144:8
+    |
+144 |     fn GdipAddPathArc(
+    |        ^^^^^^^^^^^^^^
+
+warning: function `GdipAddPathRectangle` is never used
+   --> src\bin\gui\gfx.rs:153:8
+    |
+153 |     fn GdipAddPathRectangle(path: *mut c_void, x: f32, y: f32, w: f32, h: f32) -> i32;
+    |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `GdipClosePathFigure` is never used
+   --> src\bin\gui\gfx.rs:154:8
+    |
+154 |     fn GdipClosePathFigure(path: *mut c_void) -> i32;
+    |        ^^^^^^^^^^^^^^^^^^^
+
+warning: function `GdipFillPath` is never used
+   --> src\bin\gui\gfx.rs:155:8
+    |
+155 |     fn GdipFillPath(g: *mut c_void, brush: *mut c_void, path: *mut c_void) -> i32;
+    |        ^^^^^^^^^^^^
+
+warning: function `GdipDrawPath` is never used
+   --> src\bin\gui\gfx.rs:156:8
+    |
+156 |     fn GdipDrawPath(g: *mut c_void, pen: *mut c_void, path: *mut c_void) -> i32;
+    |        ^^^^^^^^^^^^
+
+warning: structure field `cbSize` should have a snake case name
+  --> src\bin\gui\main.rs:77:5
+   |
+77 |     cbSize: u32, style: u32, lpfnWndProc: usize, cbClsExtra: i32, cbWndExtra: i32,
+   |     ^^^^^^ help: convert the identifier to snake case: `cb_size`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `lpfnWndProc` should have a snake case name
+  --> src\bin\gui\main.rs:77:30
+   |
+77 |     cbSize: u32, style: u32, lpfnWndProc: usize, cbClsExtra: i32, cbWndExtra: i32,
+   |                              ^^^^^^^^^^^ help: convert the identifier to snake case: `lpfn_wnd_proc`
+
+warning: structure field `cbClsExtra` should have a snake case name
+  --> src\bin\gui\main.rs:77:50
+   |
+77 |     cbSize: u32, style: u32, lpfnWndProc: usize, cbClsExtra: i32, cbWndExtra: i32,
+   |                                                  ^^^^^^^^^^ help: convert the identifier to snake case: `cb_cls_extra`
+
+warning: structure field `cbWndExtra` should have a snake case name
+  --> src\bin\gui\main.rs:77:67
+   |
+77 |     cbSize: u32, style: u32, lpfnWndProc: usize, cbClsExtra: i32, cbWndExtra: i32,
+   |                                                                   ^^^^^^^^^^ help: convert the identifier to snake case: `cb_wnd_extra`
+
+warning: structure field `hInstance` should have a snake case name
+  --> src\bin\gui\main.rs:78:5
+   |
+78 |     hInstance: isize, hIcon: isize, hCursor: isize, hBrush: isize,
+   |     ^^^^^^^^^ help: convert the identifier to snake case: `h_instance`
+
+warning: structure field `hIcon` should have a snake case name
+  --> src\bin\gui\main.rs:78:23
+   |
+78 |     hInstance: isize, hIcon: isize, hCursor: isize, hBrush: isize,
+   |                       ^^^^^ help: convert the identifier to snake case: `h_icon`
+
+warning: structure field `hCursor` should have a snake case name
+  --> src\bin\gui\main.rs:78:37
+   |
+78 |     hInstance: isize, hIcon: isize, hCursor: isize, hBrush: isize,
+   |                                     ^^^^^^^ help: convert the identifier to snake case: `h_cursor`
+
+warning: structure field `hBrush` should have a snake case name
+  --> src\bin\gui\main.rs:78:53
+   |
+78 |     hInstance: isize, hIcon: isize, hCursor: isize, hBrush: isize,
+   |                                                     ^^^^^^ help: convert the identifier to snake case: `h_brush`
+
+warning: structure field `lpszMenuName` should have a snake case name
+  --> src\bin\gui\main.rs:79:5
+   |
+79 |     lpszMenuName: *const u16, lpszClassName: *const u16, hIconSm: isize,
+   |     ^^^^^^^^^^^^ help: convert the identifier to snake case: `lpsz_menu_name`
+
+warning: structure field `lpszClassName` should have a snake case name
+  --> src\bin\gui\main.rs:79:31
+   |
+79 |     lpszMenuName: *const u16, lpszClassName: *const u16, hIconSm: isize,
+   |                               ^^^^^^^^^^^^^ help: convert the identifier to snake case: `lpsz_class_name`
+
+warning: structure field `hIconSm` should have a snake case name
+  --> src\bin\gui\main.rs:79:58
+   |
+79 |     lpszMenuName: *const u16, lpszClassName: *const u16, hIconSm: isize,
+   |                                                          ^^^^^^^ help: convert the identifier to snake case: `h_icon_sm`
+
+warning: structure field `wParam` should have a snake case name
+  --> src\bin\gui\main.rs:87:41
+   |
+87 | struct MSG { hwnd: isize, message: u32, wParam: usize, lParam: isize, time: u32, pt: POINT, lPrivate: u32 }
+   |                                         ^^^^^^ help: convert the identifier to snake case: `w_param`
+
+warning: structure field `lParam` should have a snake case name
+  --> src\bin\gui\main.rs:87:56
+   |
+87 | struct MSG { hwnd: isize, message: u32, wParam: usize, lParam: isize, time: u32, pt: POINT, lPrivate: u32 }
+   |                                                        ^^^^^^ help: convert the identifier to snake case: `l_param`
+
+warning: structure field `lPrivate` should have a snake case name
+  --> src\bin\gui\main.rs:87:93
+   |
+87 | struct MSG { hwnd: isize, message: u32, wParam: usize, lParam: isize, time: u32, pt: POINT, lPrivate: u32 }
+   |                                                                                             ^^^^^^^^ help: convert the identifier to snake case: `l_private`
+
+warning: structure field `fErase` should have a snake case name
+  --> src\bin\gui\main.rs:89:34
+   |
+89 | struct PAINTSTRUCT { hdc: isize, fErase: i32, rcPaint: RECT, fRestore: i32, fIncUpdate: i32, rgbReserved: [u8; 32] }
+   |                                  ^^^^^^ help: convert the identifier to snake case: `f_erase`
+
+warning: structure field `rcPaint` should have a snake case name
+  --> src\bin\gui\main.rs:89:47
+   |
+89 | struct PAINTSTRUCT { hdc: isize, fErase: i32, rcPaint: RECT, fRestore: i32, fIncUpdate: i32, rgbReserved: [u8; 32] }
+   |                                               ^^^^^^^ help: convert the identifier to snake case: `rc_paint`
+
+warning: structure field `fRestore` should have a snake case name
+  --> src\bin\gui\main.rs:89:62
+   |
+89 | struct PAINTSTRUCT { hdc: isize, fErase: i32, rcPaint: RECT, fRestore: i32, fIncUpdate: i32, rgbReserved: [u8; 32] }
+   |                                                              ^^^^^^^^ help: convert the identifier to snake case: `f_restore`
+
+warning: structure field `fIncUpdate` should have a snake case name
+  --> src\bin\gui\main.rs:89:77
+   |
+89 | struct PAINTSTRUCT { hdc: isize, fErase: i32, rcPaint: RECT, fRestore: i32, fIncUpdate: i32, rgbReserved: [u8; 32] }
+   |                                                                             ^^^^^^^^^^ help: convert the identifier to snake case: `f_inc_update`
+
+warning: structure field `rgbReserved` should have a snake case name
+  --> src\bin\gui\main.rs:89:94
+   |
+89 | struct PAINTSTRUCT { hdc: isize, fErase: i32, rcPaint: RECT, fRestore: i32, fIncUpdate: i32, rgbReserved: [u8; 32] }
+   |                                                                                              ^^^^^^^^^^^ help: convert the identifier to snake case: `rgb_reserved`
+
+warning: structure field `ptReserved` should have a snake case name
+  --> src\bin\gui\main.rs:92:21
+   |
+92 | struct MINMAXINFO { ptReserved: POINT, ptMaxSize: POINT, ptMaxPosition: POINT, ptMinTrackSize: POINT, ptMaxTrackSize: POINT }
+   |                     ^^^^^^^^^^ help: convert the identifier to snake case: `pt_reserved`
+
+warning: structure field `ptMaxSize` should have a snake case name
+  --> src\bin\gui\main.rs:92:40
+   |
+92 | struct MINMAXINFO { ptReserved: POINT, ptMaxSize: POINT, ptMaxPosition: POINT, ptMinTrackSize: POINT, ptMaxTrackSize: POINT }
+   |                                        ^^^^^^^^^ help: convert the identifier to snake case: `pt_max_size`
+
+warning: structure field `ptMaxPosition` should have a snake case name
+  --> src\bin\gui\main.rs:92:58
+   |
+92 | struct MINMAXINFO { ptReserved: POINT, ptMaxSize: POINT, ptMaxPosition: POINT, ptMinTrackSize: POINT, ptMaxTrackSize: POINT }
+   |                                                          ^^^^^^^^^^^^^ help: convert the identifier to snake case: `pt_max_position`
+
+warning: structure field `ptMinTrackSize` should have a snake case name
+  --> src\bin\gui\main.rs:92:80
+   |
+92 | struct MINMAXINFO { ptReserved: POINT, ptMaxSize: POINT, ptMaxPosition: POINT, ptMinTrackSize: POINT, ptMaxTrackSize: POINT }
+   |                                                                                ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `pt_min_track_size`
+
+warning: structure field `ptMaxTrackSize` should have a snake case name
+  --> src\bin\gui\main.rs:92:103
+   |
+92 | struct MINMAXINFO { ptReserved: POINT, ptMaxSize: POINT, ptMaxPosition: POINT, ptMinTrackSize: POINT, ptMaxTrackSize: POINT }
+   |                                                                                                       ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `pt_max_track_size`
+
+warning: structure field `biSize` should have a snake case name
+  --> src\bin\gui\main.rs:95:5
+   |
+95 |     biSize: u32, biWidth: i32, biHeight: i32, biPlanes: u16, biBitCount: u16,
+   |     ^^^^^^ help: convert the identifier to snake case: `bi_size`
+
+warning: structure field `biWidth` should have a snake case name
+  --> src\bin\gui\main.rs:95:18
+   |
+95 |     biSize: u32, biWidth: i32, biHeight: i32, biPlanes: u16, biBitCount: u16,
+   |                  ^^^^^^^ help: convert the identifier to snake case: `bi_width`
+
+warning: structure field `biHeight` should have a snake case name
+  --> src\bin\gui\main.rs:95:32
+   |
+95 |     biSize: u32, biWidth: i32, biHeight: i32, biPlanes: u16, biBitCount: u16,
+   |                                ^^^^^^^^ help: convert the identifier to snake case: `bi_height`
+
+warning: structure field `biPlanes` should have a snake case name
+  --> src\bin\gui\main.rs:95:47
+   |
+95 |     biSize: u32, biWidth: i32, biHeight: i32, biPlanes: u16, biBitCount: u16,
+   |                                               ^^^^^^^^ help: convert the identifier to snake case: `bi_planes`
+
+warning: structure field `biBitCount` should have a snake case name
+  --> src\bin\gui\main.rs:95:62
+   |
+95 |     biSize: u32, biWidth: i32, biHeight: i32, biPlanes: u16, biBitCount: u16,
+   |                                                              ^^^^^^^^^^ help: convert the identifier to snake case: `bi_bit_count`
+
+warning: structure field `biCompression` should have a snake case name
+  --> src\bin\gui\main.rs:96:5
+   |
+96 |     biCompression: u32, biSizeImage: u32, biXPelsPerMeter: i32, biYPelsPerMeter: i32,
+   |     ^^^^^^^^^^^^^ help: convert the identifier to snake case: `bi_compression`
+
+warning: structure field `biSizeImage` should have a snake case name
+  --> src\bin\gui\main.rs:96:25
+   |
+96 |     biCompression: u32, biSizeImage: u32, biXPelsPerMeter: i32, biYPelsPerMeter: i32,
+   |                         ^^^^^^^^^^^ help: convert the identifier to snake case: `bi_size_image`
+
+warning: structure field `biXPelsPerMeter` should have a snake case name
+  --> src\bin\gui\main.rs:96:43
+   |
+96 |     biCompression: u32, biSizeImage: u32, biXPelsPerMeter: i32, biYPelsPerMeter: i32,
+   |                                           ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `bi_xpels_per_meter`
+
+warning: structure field `biYPelsPerMeter` should have a snake case name
+  --> src\bin\gui\main.rs:96:65
+   |
+96 |     biCompression: u32, biSizeImage: u32, biXPelsPerMeter: i32, biYPelsPerMeter: i32,
+   |                                                                 ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `bi_ypels_per_meter`
+
+warning: structure field `biClrUsed` should have a snake case name
+  --> src\bin\gui\main.rs:97:5
+   |
+97 |     biClrUsed: u32, biClrImportant: u32,
+   |     ^^^^^^^^^ help: convert the identifier to snake case: `bi_clr_used`
+
+warning: structure field `biClrImportant` should have a snake case name
+  --> src\bin\gui\main.rs:97:21
+   |
+97 |     biClrUsed: u32, biClrImportant: u32,
+   |                     ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `bi_clr_important`
+
+warning: structure field `cbSize` should have a snake case name
+   --> src\bin\gui\main.rs:103:26
+    |
+103 | struct TRACKMOUSEEVENT { cbSize: u32, dwFlags: u32, hwndTrack: isize, dwHoverTime: u32 }
+    |                          ^^^^^^ help: convert the identifier to snake case: `cb_size`
+
+warning: structure field `dwFlags` should have a snake case name
+   --> src\bin\gui\main.rs:103:39
+    |
+103 | struct TRACKMOUSEEVENT { cbSize: u32, dwFlags: u32, hwndTrack: isize, dwHoverTime: u32 }
+    |                                       ^^^^^^^ help: convert the identifier to snake case: `dw_flags`
+
+warning: structure field `hwndTrack` should have a snake case name
+   --> src\bin\gui\main.rs:103:53
+    |
+103 | struct TRACKMOUSEEVENT { cbSize: u32, dwFlags: u32, hwndTrack: isize, dwHoverTime: u32 }
+    |                                                     ^^^^^^^^^ help: convert the identifier to snake case: `hwnd_track`
+
+warning: structure field `dwHoverTime` should have a snake case name
+   --> src\bin\gui\main.rs:103:71
+    |
+103 | struct TRACKMOUSEEVENT { cbSize: u32, dwFlags: u32, hwndTrack: isize, dwHoverTime: u32 }
+    |                                                                       ^^^^^^^^^^^ help: convert the identifier to snake case: `dw_hover_time`
+
+warning: structure field `cbSize` should have a snake case name
+   --> src\bin\gui\main.rs:111:5
+    |
+111 |     cbSize: u32, hWnd: isize, uID: u32, uFlags: u32, uCallbackMessage: u32,
+    |     ^^^^^^ help: convert the identifier to snake case: `cb_size`
+
+warning: structure field `hWnd` should have a snake case name
+   --> src\bin\gui\main.rs:111:18
+    |
+111 |     cbSize: u32, hWnd: isize, uID: u32, uFlags: u32, uCallbackMessage: u32,
+    |                  ^^^^ help: convert the identifier to snake case: `h_wnd`
+
+warning: structure field `uID` should have a snake case name
+   --> src\bin\gui\main.rs:111:31
+    |
+111 |     cbSize: u32, hWnd: isize, uID: u32, uFlags: u32, uCallbackMessage: u32,
+    |                               ^^^ help: convert the identifier to snake case: `u_id`
+
+warning: structure field `uFlags` should have a snake case name
+   --> src\bin\gui\main.rs:111:41
+    |
+111 |     cbSize: u32, hWnd: isize, uID: u32, uFlags: u32, uCallbackMessage: u32,
+    |                                         ^^^^^^ help: convert the identifier to snake case: `u_flags`
+
+warning: structure field `uCallbackMessage` should have a snake case name
+   --> src\bin\gui\main.rs:111:54
+    |
+111 |     cbSize: u32, hWnd: isize, uID: u32, uFlags: u32, uCallbackMessage: u32,
+    |                                                      ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `u_callback_message`
+
+warning: structure field `hIcon` should have a snake case name
+   --> src\bin\gui\main.rs:112:5
+    |
+112 |     hIcon: isize, szTip: [u16; 128], dwState: u32, dwStateMask: u32,
+    |     ^^^^^ help: convert the identifier to snake case: `h_icon`
+
+warning: structure field `szTip` should have a snake case name
+   --> src\bin\gui\main.rs:112:19
+    |
+112 |     hIcon: isize, szTip: [u16; 128], dwState: u32, dwStateMask: u32,
+    |                   ^^^^^ help: convert the identifier to snake case: `sz_tip`
+
+warning: structure field `dwState` should have a snake case name
+   --> src\bin\gui\main.rs:112:38
+    |
+112 |     hIcon: isize, szTip: [u16; 128], dwState: u32, dwStateMask: u32,
+    |                                      ^^^^^^^ help: convert the identifier to snake case: `dw_state`
+
+warning: structure field `dwStateMask` should have a snake case name
+   --> src\bin\gui\main.rs:112:52
+    |
+112 |     hIcon: isize, szTip: [u16; 128], dwState: u32, dwStateMask: u32,
+    |                                                    ^^^^^^^^^^^ help: convert the identifier to snake case: `dw_state_mask`
+
+warning: structure field `szInfo` should have a snake case name
+   --> src\bin\gui\main.rs:113:5
+    |
+113 |     szInfo: [u16; 256], uTimeout: u32, szInfoTitle: [u16; 64], dwInfoFlags: u32,
+    |     ^^^^^^ help: convert the identifier to snake case: `sz_info`
+
+warning: structure field `uTimeout` should have a snake case name
+   --> src\bin\gui\main.rs:113:25
+    |
+113 |     szInfo: [u16; 256], uTimeout: u32, szInfoTitle: [u16; 64], dwInfoFlags: u32,
+    |                         ^^^^^^^^ help: convert the identifier to snake case: `u_timeout`
+
+warning: structure field `szInfoTitle` should have a snake case name
+   --> src\bin\gui\main.rs:113:40
+    |
+113 |     szInfo: [u16; 256], uTimeout: u32, szInfoTitle: [u16; 64], dwInfoFlags: u32,
+    |                                        ^^^^^^^^^^^ help: convert the identifier to snake case: `sz_info_title`
+
+warning: structure field `dwInfoFlags` should have a snake case name
+   --> src\bin\gui\main.rs:113:64
+    |
+113 |     szInfo: [u16; 256], uTimeout: u32, szInfoTitle: [u16; 64], dwInfoFlags: u32,
+    |                                                                ^^^^^^^^^^^ help: convert the identifier to snake case: `dw_info_flags`
+
+warning: structure field `guidItem` should have a snake case name
+   --> src\bin\gui\main.rs:114:5
+    |
+114 |     guidItem: GUID, hBalloonIcon: isize,
+    |     ^^^^^^^^ help: convert the identifier to snake case: `guid_item`
+
+warning: structure field `hBalloonIcon` should have a snake case name
+   --> src\bin\gui\main.rs:114:21
+    |
+114 |     guidItem: GUID, hBalloonIcon: isize,
+    |                     ^^^^^^^^^^^^ help: convert the identifier to snake case: `h_balloon_icon`
+
+warning: structure field `lStructSize` should have a snake case name
+   --> src\bin\gui\main.rs:118:5
+    |
+118 |     lStructSize: u32, hwndOwner: isize, hInstance: isize, lpstrFilter: *const u16,
+    |     ^^^^^^^^^^^ help: convert the identifier to snake case: `l_struct_size`
+
+warning: structure field `hwndOwner` should have a snake case name
+   --> src\bin\gui\main.rs:118:23
+    |
+118 |     lStructSize: u32, hwndOwner: isize, hInstance: isize, lpstrFilter: *const u16,
+    |                       ^^^^^^^^^ help: convert the identifier to snake case: `hwnd_owner`
+
+warning: structure field `hInstance` should have a snake case name
+   --> src\bin\gui\main.rs:118:41
+    |
+118 |     lStructSize: u32, hwndOwner: isize, hInstance: isize, lpstrFilter: *const u16,
+    |                                         ^^^^^^^^^ help: convert the identifier to snake case: `h_instance`
+
+warning: structure field `lpstrFilter` should have a snake case name
+   --> src\bin\gui\main.rs:118:59
+    |
+118 |     lStructSize: u32, hwndOwner: isize, hInstance: isize, lpstrFilter: *const u16,
+    |                                                           ^^^^^^^^^^^ help: convert the identifier to snake case: `lpstr_filter`
+
+warning: structure field `lpstrCustomFilter` should have a snake case name
+   --> src\bin\gui\main.rs:119:5
+    |
+119 |     lpstrCustomFilter: *mut u16, nMaxCustFilter: u32, nFilterIndex: u32, lpstrFile: *mut u16,
+    |     ^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lpstr_custom_filter`
+
+warning: structure field `nMaxCustFilter` should have a snake case name
+   --> src\bin\gui\main.rs:119:34
+    |
+119 |     lpstrCustomFilter: *mut u16, nMaxCustFilter: u32, nFilterIndex: u32, lpstrFile: *mut u16,
+    |                                  ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `n_max_cust_filter`
+
+warning: structure field `nFilterIndex` should have a snake case name
+   --> src\bin\gui\main.rs:119:55
+    |
+119 |     lpstrCustomFilter: *mut u16, nMaxCustFilter: u32, nFilterIndex: u32, lpstrFile: *mut u16,
+    |                                                       ^^^^^^^^^^^^ help: convert the identifier to snake case: `n_filter_index`
+
+warning: structure field `lpstrFile` should have a snake case name
+   --> src\bin\gui\main.rs:119:74
+    |
+119 |     lpstrCustomFilter: *mut u16, nMaxCustFilter: u32, nFilterIndex: u32, lpstrFile: *mut u16,
+    |                                                                          ^^^^^^^^^ help: convert the identifier to snake case: `lpstr_file`
+
+warning: structure field `nMaxFile` should have a snake case name
+   --> src\bin\gui\main.rs:120:5
+    |
+120 |     nMaxFile: u32, lpstrFileTitle: *mut u16, nMaxFileTitle: u32, lpstrInitialDir: *const u16,
+    |     ^^^^^^^^ help: convert the identifier to snake case: `n_max_file`
+
+warning: structure field `lpstrFileTitle` should have a snake case name
+   --> src\bin\gui\main.rs:120:20
+    |
+120 |     nMaxFile: u32, lpstrFileTitle: *mut u16, nMaxFileTitle: u32, lpstrInitialDir: *const u16,
+    |                    ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lpstr_file_title`
+
+warning: structure field `nMaxFileTitle` should have a snake case name
+   --> src\bin\gui\main.rs:120:46
+    |
+120 |     nMaxFile: u32, lpstrFileTitle: *mut u16, nMaxFileTitle: u32, lpstrInitialDir: *const u16,
+    |                                              ^^^^^^^^^^^^^ help: convert the identifier to snake case: `n_max_file_title`
+
+warning: structure field `lpstrInitialDir` should have a snake case name
+   --> src\bin\gui\main.rs:120:66
+    |
+120 |     nMaxFile: u32, lpstrFileTitle: *mut u16, nMaxFileTitle: u32, lpstrInitialDir: *const u16,
+    |                                                                  ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lpstr_initial_dir`
+
+warning: structure field `lpstrTitle` should have a snake case name
+   --> src\bin\gui\main.rs:121:5
+    |
+121 |     lpstrTitle: *const u16, Flags: u32, nFileOffset: u16, nFileExtension: u16,
+    |     ^^^^^^^^^^ help: convert the identifier to snake case: `lpstr_title`
+
+warning: structure field `Flags` should have a snake case name
+   --> src\bin\gui\main.rs:121:29
+    |
+121 |     lpstrTitle: *const u16, Flags: u32, nFileOffset: u16, nFileExtension: u16,
+    |                             ^^^^^ help: convert the identifier to snake case (notice the capitalization): `flags`
+
+warning: structure field `nFileOffset` should have a snake case name
+   --> src\bin\gui\main.rs:121:41
+    |
+121 |     lpstrTitle: *const u16, Flags: u32, nFileOffset: u16, nFileExtension: u16,
+    |                                         ^^^^^^^^^^^ help: convert the identifier to snake case: `n_file_offset`
+
+warning: structure field `nFileExtension` should have a snake case name
+   --> src\bin\gui\main.rs:121:59
+    |
+121 |     lpstrTitle: *const u16, Flags: u32, nFileOffset: u16, nFileExtension: u16,
+    |                                                           ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `n_file_extension`
+
+warning: structure field `lpstrDefExt` should have a snake case name
+   --> src\bin\gui\main.rs:122:5
+    |
+122 |     lpstrDefExt: *const u16, lCustData: isize, lpfnHook: usize, lpTemplateName: *const u16,
+    |     ^^^^^^^^^^^ help: convert the identifier to snake case: `lpstr_def_ext`
+
+warning: structure field `lCustData` should have a snake case name
+   --> src\bin\gui\main.rs:122:30
+    |
+122 |     lpstrDefExt: *const u16, lCustData: isize, lpfnHook: usize, lpTemplateName: *const u16,
+    |                              ^^^^^^^^^ help: convert the identifier to snake case: `l_cust_data`
+
+warning: structure field `lpfnHook` should have a snake case name
+   --> src\bin\gui\main.rs:122:48
+    |
+122 |     lpstrDefExt: *const u16, lCustData: isize, lpfnHook: usize, lpTemplateName: *const u16,
+    |                                                ^^^^^^^^ help: convert the identifier to snake case: `lpfn_hook`
+
+warning: structure field `lpTemplateName` should have a snake case name
+   --> src\bin\gui\main.rs:122:65
+    |
+122 |     lpstrDefExt: *const u16, lCustData: isize, lpfnHook: usize, lpTemplateName: *const u16,
+    |                                                                 ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_template_name`
+
+warning: structure field `pvReserved` should have a snake case name
+   --> src\bin\gui\main.rs:123:5
+    |
+123 |     pvReserved: *mut c_void, dwReserved: u32, FlagsEx: u32,
+    |     ^^^^^^^^^^ help: convert the identifier to snake case: `pv_reserved`
+
+warning: structure field `dwReserved` should have a snake case name
+   --> src\bin\gui\main.rs:123:30
+    |
+123 |     pvReserved: *mut c_void, dwReserved: u32, FlagsEx: u32,
+    |                              ^^^^^^^^^^ help: convert the identifier to snake case: `dw_reserved`
+
+warning: structure field `FlagsEx` should have a snake case name
+   --> src\bin\gui\main.rs:123:47
+    |
+123 |     pvReserved: *mut c_void, dwReserved: u32, FlagsEx: u32,
+    |                                               ^^^^^^^ help: convert the identifier to snake case: `flags_ex`
+
+warning: structure field `lStructSize` should have a snake case name
+   --> src\bin\gui\main.rs:127:5
+    |
+127 |     lStructSize: u32, hwndOwner: isize, hInstance: isize, rgbResult: u32,
+    |     ^^^^^^^^^^^ help: convert the identifier to snake case: `l_struct_size`
+
+warning: structure field `hwndOwner` should have a snake case name
+   --> src\bin\gui\main.rs:127:23
+    |
+127 |     lStructSize: u32, hwndOwner: isize, hInstance: isize, rgbResult: u32,
+    |                       ^^^^^^^^^ help: convert the identifier to snake case: `hwnd_owner`
+
+warning: structure field `hInstance` should have a snake case name
+   --> src\bin\gui\main.rs:127:41
+    |
+127 |     lStructSize: u32, hwndOwner: isize, hInstance: isize, rgbResult: u32,
+    |                                         ^^^^^^^^^ help: convert the identifier to snake case: `h_instance`
+
+warning: structure field `rgbResult` should have a snake case name
+   --> src\bin\gui\main.rs:127:59
+    |
+127 |     lStructSize: u32, hwndOwner: isize, hInstance: isize, rgbResult: u32,
+    |                                                           ^^^^^^^^^ help: convert the identifier to snake case: `rgb_result`
+
+warning: structure field `lpCustColors` should have a snake case name
+   --> src\bin\gui\main.rs:128:5
+    |
+128 |     lpCustColors: *mut u32, Flags: u32, lCustData: isize, lpfnHook: usize, lpTemplateName: *const u16,
+    |     ^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_cust_colors`
+
+warning: structure field `Flags` should have a snake case name
+   --> src\bin\gui\main.rs:128:29
+    |
+128 |     lpCustColors: *mut u32, Flags: u32, lCustData: isize, lpfnHook: usize, lpTemplateName: *const u16,
+    |                             ^^^^^ help: convert the identifier to snake case (notice the capitalization): `flags`
+
+warning: structure field `lCustData` should have a snake case name
+   --> src\bin\gui\main.rs:128:41
+    |
+128 |     lpCustColors: *mut u32, Flags: u32, lCustData: isize, lpfnHook: usize, lpTemplateName: *const u16,
+    |                                         ^^^^^^^^^ help: convert the identifier to snake case: `l_cust_data`
+
+warning: structure field `lpfnHook` should have a snake case name
+   --> src\bin\gui\main.rs:128:59
+    |
+128 |     lpCustColors: *mut u32, Flags: u32, lCustData: isize, lpfnHook: usize, lpTemplateName: *const u16,
+    |                                                           ^^^^^^^^ help: convert the identifier to snake case: `lpfn_hook`
+
+warning: structure field `lpTemplateName` should have a snake case name
+   --> src\bin\gui\main.rs:128:76
+    |
+128 |     lpCustColors: *mut u32, Flags: u32, lCustData: isize, lpfnHook: usize, lpTemplateName: *const u16,
+    |                                                                            ^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_template_name`
+
+warning: `rammap-rs` (bin "rammap-rs") generated 108 warnings (run `cargo fix --bin "rammap-rs" -p rammap-rs` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.11s
+     Running ..\..\test\rammap_functional_tests.rs (target\release\build\rammap-rs/8bfeecd4abd3b5b4\out\functional_tests-8bfeecd4abd3b5b4.exe)
+
+running 12 tests
+test t05_empty_commands_dry_run_and_codes ... ok
+test t02_scheduler_interval_and_pause_logic ... ok
+test t09_empty_schedule_interval_and_defaults ... ok
+test t08_admin_and_autorun_status_observable ... ok
+test t04_find_matches_name_and_pid ... ok
+test t07_json_output_is_well_formed_shape ... ok
+test t06_registry_settings_roundtrip ... ok
+test t10_empty_schedule_registry_roundtrip ... ok
+test t11_language_and_ui_state_persist_in_registry ... ok
+test t03_xml_roundtrip_preserves_snapshot ... ok
+test t12_executable_carries_author_and_version_metadata ... ok
+test t01_collector_reads_real_system_memory ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

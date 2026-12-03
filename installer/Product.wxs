@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="RAMMap RS"
+           Manufacturer="Tài Tăng"
+           Version="0.3.0"
+           UpgradeCode="C0D9E4A2-6F31-4C7B-8A5D-2E9F1B3A7C40"
+           Language="1033"
+           Codepage="65001"
+           InstallerVersion="200"
+           Compressed="yes">
+    <SummaryInformation Description="RAMMap RS - memory diagnostics by Tài Tăng" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of RAMMap RS is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="MainIcon" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="MainIcon" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="RAMMap RS">
+          <Component Id="MainExe" Guid="9E3B27A1-4D5C-4E6F-9A11-73B2C8D0E4F1">
+            <File Id="MainExeFile" Source="$(var.ExePath)" Name="rammap-rs.exe" KeyPath="yes" />
+          </Component>
+        </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="RAMMap RS">
+          <Component Id="StartMenuShortcut" Guid="2A7F5C19-8B33-4D10-B6E2-0A4F9C7D2E81">
+            <Shortcut Id="StartMenuExe" Name="RAMMap RS" Description="RAMMap RS - Tài Tăng" Target="[INSTALLFOLDER]rammap-rs.exe" WorkingDirectory="INSTALLFOLDER" Icon="MainIcon" />
+            <RemoveFolder Id="RemoveShortcutFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="Software\RAMMap RS" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+        </Directory>
+    </StandardDirectory>
+    <Feature Id="ProductFeature" Title="RAMMap RS" Level="1">
+      <ComponentRef Id="MainExe" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Package>
+</Wix>

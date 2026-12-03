@@ -1,0 +1,26 @@
+[package]
+name = "rammap-rs"
+version = "0.3.0"
+edition = "2021"
+description = "Native Rust RAMMap-style memory utility with auto-refresh, autorun and tray minimize"
+build = "build.rs"
+
+[lib]
+name = "rammap_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rammap-cli"
+path = "src/bin/cli.rs"
+
+[[bin]]
+name = "rammap-rs"
+path = "src/bin/gui/main.rs"
+
+[profile.release]
+opt-level = 2
+strip = true
+
+[[test]]
+name = "functional_tests"
+path = "../../test/rammap_functional_tests.rs"

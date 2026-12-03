@@ -1,0 +1,23 @@
+# Build output
+/target/
+*.o
+*.pdb
+*.ilk
+*.exp
+
+# Local captures and scratch output
+*.bmp
+*.log
+cli-help*.txt
+stdout.txt
+stderr.txt
+snapshot.rmp
+render*.bmp
+
+# Installer outputs (source Product.wxs is tracked)
+installer/*.msi
+installer/*.wixpdb
+
+# OS junk
+Thumbs.db
+.DS_Store

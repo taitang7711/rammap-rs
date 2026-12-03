@@ -1,0 +1,15 @@
+LIVE EXIT PERSISTENCE 0.3.0
+PID=6412 HANDLE=5705340
+CLOSE_SENT=True
+EXITED=True
+LOG_TAIL=
+[2026-12-03 14:47:30] icon loaded from embedded resource
+[2026-12-03 14:47:30] window created
+[2026-12-03 14:47:30] window 5705340 created at 1100x740 scale=1
+[2026-12-03 14:47:32] window destroyed; settings persisted
+Language=1
+Section=1
+SortColumn=1
+SortDesc=1
+WinW=1100
+WinH=740

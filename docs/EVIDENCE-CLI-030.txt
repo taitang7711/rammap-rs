@@ -1,0 +1,37 @@
+PASS scheduler.clamp(0)=1
+PASS scheduler.clamp(999)=300
+PASS scheduler.due first tick
+PASS scheduler.mark tick=1
+PASS scheduler.not due immediately
+PASS scheduler.paused blocks tick
+PASS scheduler.due after 1s
+PASS xml.escape
+PASS xml.unescape
+PASS xml.save
+PASS xml.load roundtrip fields
+PASS xml.load roundtrip process name
+PASS model.find by name
+PASS model.find by pid
+PASS model.json escaping
+PASS empty clamp(0)=60s
+PASS empty clamp(999999)=86400s
+PASS empty clamp(1800)=1800s
+PASS empty scheduler default interval
+PASS empty scheduler first tick due
+PASS empty scheduler waits 30 min
+PASS empty scheduler due at 30 min
+PASS empty keys parse
+PASS empty set-keys roundtrip
+PASS empty toggle removes key
+PASS empty list has 4 commands
+PASS language default Vietnamese
+PASS empty dry-run ew
+PASS empty dry-run em
+PASS empty dry-run et
+PASS empty dry-run e0
+PASS collector.total_phys>0
+PASS collector.processes>0
+PASS collector.load<=100
+INFO autorun_status = "G:\Code\NghienCuu\RAMMap-RE-Analysis\rammap-rs\target\release\rammap-rs.exe" --minimized
+INFO is_admin = 1
+SELFTEST: ALL PASS
