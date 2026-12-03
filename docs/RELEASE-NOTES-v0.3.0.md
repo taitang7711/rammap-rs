@@ -8,6 +8,9 @@ Bản phát hành chính thức đầu tiên. Ứng dụng giám sát bộ nhớ
 
 - **Khuyến nghị:** tải `RAMMapRS-0.3.0-x64.msi` rồi chạy bằng quyền Administrator. Bộ cài x64, cài vào Program Files và tạo shortcut Start Menu.
 - Hoặc tải `rammap-rs.exe` để chạy portable (không cần cài đặt).
+- `RAMMapRS-0.3.0-x64-portable.zip`: gồm `rammap-rs.exe`, `rammap-cli.exe` và `README.txt`.
+- **Xem giao diện trước khi tải:** https://taitang7711.github.io/rammap-rs/ — ảnh chụp thật trong `shots/`.
+- Checksum đầy đủ 4 asset: `SHA256SUMS-v0.3.0.txt`.
 - Yêu cầu Windows x64. Một số lệnh Empty cần quyền Administrator.
 
 ## Tính năng nổi bật

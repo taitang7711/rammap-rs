@@ -18,6 +18,32 @@ English: a native Windows memory monitor in Rust with a custom-drawn Win32/GDI+ 
 - Khởi động cùng Windows (HKCU Run), chế độ `--minimized`, thu nhỏ xuống system tray.
 - Icon 9 kích thước 16→256 px, nhúng vào exe qua windres.
 
+## Xem giao diện
+
+Trang giới thiệu trực tuyến: **https://taitang7711.github.io/rammap-rs/**
+
+Giao diện chính (Tiếng Việt):
+
+![RAMMap RS - Overview tiếng Việt](shots/030-main-vi.png)
+
+Cùng màn hình ở chế độ English:
+
+![RAMMap RS - Overview English](shots/030-main-en.png)
+
+Cài đặt ngôn ngữ/khởi động và lập lịch Empty:
+
+![Settings drawer](shots/030-drawer-vi.png)
+
+![Schedule tab](shots/030-schedule-vi.png)
+
+Xem thêm ảnh dark/light, menu Empty và ảnh đối chiếu RAMMap gốc trong thư mục [`shots/`](shots/).
+
+## Tải xuống nhanh
+
+- [Bộ cài MSI x64](https://github.com/taitang7711/rammap-rs/releases/download/v0.3.0/RAMMapRS-0.3.0-x64.msi) — khuyến nghị.
+- [Bản portable ZIP](https://github.com/taitang7711/rammap-rs/releases/download/v0.3.0/RAMMapRS-0.3.0-x64-portable.zip) — gồm `rammap-rs.exe` và `rammap-cli.exe`.
+- [Tất cả file của bản v0.3.0](https://github.com/taitang7711/rammap-rs/releases/tag/v0.3.0), có kèm `SHA256SUMS-v0.3.0.txt`.
+
 ## Build
 
 Yêu cầu: Windows x64, Rust toolchain GNU, MinGW-w64 (có `windres`). WiX 5 chỉ cần khi đóng gói MSI.

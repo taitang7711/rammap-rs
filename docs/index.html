@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RAMMap RS - ứng dụng giám sát bộ nhớ Windows viết bằng Rust, giao diện song ngữ Anh/Việt, lập lịch Empty và bộ cài MSI.">
+<title>RAMMap RS — Giám sát bộ nhớ Windows bằng Rust</title>
+<style>
+:root{color-scheme:dark light;--bg:#0c1016;--surface:#141b25;--surface2:#1a2330;--line:#283546;--text:#e8edf5;--muted:#9aa9bd;--accent:#f1b55c;--blue:#71a0e9;--green:#6fcf9a;--shadow:0 18px 50px rgba(0,0,0,.35)}
+@media (prefers-color-scheme: light){:root{--bg:#f5f7fa;--surface:#fff;--surface2:#eef2f7;--line:#d7dfe9;--text:#16202c;--muted:#5b6b7f;--accent:#a05e13;--blue:#2f66b5;--green:#217a4b;--shadow:0 18px 44px rgba(20,35,60,.10)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand img{width:32px;height:32px}
+main{max-width:1120px;margin:0 auto;padding:40px 24px 72px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;margin-bottom:64px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-shot{order:-1}}
+.badge{display:inline-block;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--muted);font-size:13px}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:18px 0 12px;letter-spacing:-.03em}
+.lead{font-size:18px;color:var(--muted);max-width:56ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-weight:650;transition:transform .12s ease,border-color .12s ease}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#151719}
+.btn.ghost{background:transparent}
+.author{color:var(--muted);font-size:14px}
+.hero-shot{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
+section{margin-bottom:64px}
+h2{font-size:28px;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+figure img{width:100%;display:block;border-radius:9px;border:1px solid var(--line)}
+figcaption{padding:10px 6px 4px;color:var(--muted);font-size:14px}
+figure.wide{margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:8px}
+.dot.blue{background:var(--blue)}
+.dot.green{background:var(--green)}
+ol{padding-left:22px}
+li{margin:8px 0}
+.callout{margin-top:22px;padding:16px 18px;border-left:3px solid var(--accent);background:var(--surface2);border-radius:10px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);background:var(--surface)}
+code{background:var(--surface2);padding:2px 6px;border-radius:5px;font-size:.92em}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand"><img src="shots/icon-preview.png" alt="Icon RAMMap RS"><span>RAMMap RS</span></div><a href="https://github.com/taitang7711/rammap-rs">Mã nguồn trên GitHub</a></header>
+<main>
+<section class="hero"><div class="hero-copy"><span class="badge">v0.3.0 · Windows x64 · MIT</span><h1>RAMMap RS</h1><p class="lead">Ứng dụng giám sát bộ nhớ Windows viết bằng Rust. Giao diện Win32 tự vẽ bằng GDI/GDI+, song ngữ Tiếng Việt và English, có lập lịch dọn cache và cài đặt bằng MSI.</p><div class="actions"><a class="btn primary" href="https://github.com/taitang7711/rammap-rs/releases/download/v0.3.0/RAMMapRS-0.3.0-x64.msi">Tải bộ cài MSI</a><a class="btn" href="https://github.com/taitang7711/rammap-rs/releases/download/v0.3.0/RAMMapRS-0.3.0-x64-portable.zip">Tải bản portable</a><a class="btn ghost" href="https://github.com/taitang7711/rammap-rs/releases/tag/v0.3.0">Tất cả file tải</a></div><p class="author">Tác giả: <strong>Tài Tăng</strong> · Copyright © 2026</p></div><img class="hero-shot" src="shots/030-main-vi.png" alt="Giao diện chính RAMMap RS bằng tiếng Việt"></section>
+<section id="gallery"><h2>Giao diện thực tế</h2><p class="sub">Ảnh chụp từ ứng dụng thật ở kích thước 1180×780 — không phải mockup.</p><div class="grid">
+<figure><img src="shots/030-main-vi.png" alt="Màn hình Overview tiếng Việt"><figcaption>Tổng quan bộ nhớ — Tiếng Việt</figcaption></figure>
+<figure><img src="shots/030-main-en.png" alt="Overview in English"><figcaption>Overview — English mode</figcaption></figure>
+<figure><img src="shots/030-drawer-vi.png" alt="Drawer cài đặt tiếng Việt"><figcaption>Cài đặt: ngôn ngữ, làm mới, khởi động, màu</figcaption></figure>
+<figure><img src="shots/030-schedule-vi.png" alt="Tab lập lịch Empty"><figcaption>Lập lịch Empty — mặc định 30 phút</figcaption></figure>
+<figure><img src="shots/030-light-vi.png" alt="Giao diện sáng"><figcaption>Chế độ sáng (Light)</figcaption></figure>
+<figure><img src="shots/empty-menu.png" alt="Menu Empty"><figcaption>Menu 4 lệnh dọn cache</figcaption></figure>
+</div><figure class="wide"><img src="shots/compare.png" alt="So sánh RAMMap gốc và RAMMap RS"><figcaption>So sánh: RAMMap gốc (trái) và bản rewrite RAMMap RS (phải)</figcaption></figure></section>
+<section id="features"><h2>Có gì trong RAMMap RS</h2><p class="sub">Đầy đủ các màn hình quen thuộc, cộng thêm tiện ích tự động hoá.</p><div class="cards">
+<div class="card"><h3><span class="dot"></span>7 màn hình bộ nhớ</h3><p>Overview, Processes, Priority summary, Physical pages, Physical ranges, File summary và Details.</p></div>
+<div class="card"><h3><span class="dot blue"></span>Làm mới & lưu snapshot</h3><p>Refresh bằng F5 hoặc tự động 1–300 giây; lưu/mở file <code>.rmp</code> riêng.</p></div>
+<div class="card"><h3><span class="dot green"></span>Lập lịch Empty</h3><p>Bật mặc định, cứ 30 phút chạy một lệnh; đổi chu kỳ và chọn tổ hợp 4 lệnh tuỳ ý.</p></div>
+<div class="card"><h3>Song ngữ EN/VI</h3><p>Nút EN | VI trong Settings. Mặc định Tiếng Việt, lựa chọn được lưu khi thoát.</p></div>
+<div class="card"><h3>Khởi động cùng Windows</h3><p>Checkbox HKCU Run, chế độ <code>--minimized</code> và thu nhỏ xuống system tray.</p></div>
+<div class="card"><h3>Icon & chủ đề</h3><p>Icon 9 kích thước 16→256 px, giao diện Dark/Light và bảng màu tuỳ chỉnh.</p></div>
+</div></section>
+<section id="install"><h2>Cài đặt nhanh</h2><ol><li>Tải <strong>RAMMapRS-0.3.0-x64.msi</strong> từ nút ở đầu trang.</li><li>Chạy file MSI với quyền Administrator và làm theo trình hướng dẫn.</li><li>Mở RAMMap RS từ Start Menu. Để dùng lệnh Empty, chọn <em>Run as administrator</em>.</li><li>Vào Settings → General để đổi ngôn ngữ ANH/VIỆT, vào Settings → Schedule để chỉnh lịch dọn cache.</li></ol><div class="callout">Bản portable <code>RAMMapRS-0.3.0-x64-portable.zip</code> chứa <code>rammap-rs.exe</code> và <code>rammap-cli.exe</code> — giải nén và chạy không cần cài đặt. Checksum SHA-256 có trong file <code>SHA256SUMS-v0.3.0.txt</code> của bản phát hành.</div></section>
+</main>
+<footer>RAMMap RS · Tác giả Tài Tăng · MIT License · <a href="https://github.com/taitang7711/rammap-rs">github.com/taitang7711/rammap-rs</a></footer>
+</body>
+</html>
