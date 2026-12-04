@@ -2,7 +2,7 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="RAMMap RS"
            Manufacturer="Tài Tăng"
-           Version="0.3.1"
+           Version="0.3.2"
            UpgradeCode="C0D9E4A2-6F31-4C7B-8A5D-2E9F1B3A7C40"
            Language="1033"
            Codepage="65001"

@@ -38,6 +38,7 @@ const WM_MOUSELEAVE: u32 = 0x02A3;
 const WM_PRINTCLIENT: u32 = 0x0318;
 const WM_DPICHANGED: u32 = 0x02E0;
 const WM_TRAY: u32 = 0x8001;
+const WM_APP_EXIT: u32 = 0x8002;
 const WM_COMMAND: u32 = 0x0111;
 
 const TRAY_RESTORE: usize = 3001;
@@ -721,13 +722,20 @@ impl App {
             x if x >= view::ID_COLOR_BASE && x < view::ID_COLOR_BASE + 4 => {
                 self.pick_color((x - view::ID_COLOR_BASE) as usize);
             }
-            x if x >= view::ID_EMPTY_KEY_BASE && x < view::ID_EMPTY_KEY_BASE + 4 => {
-                let key = empty::COMMANDS[(x - view::ID_EMPTY_KEY_BASE) as usize].key;
+            x if (x >= view::ID_EMPTY_KEY_BASE && x < view::ID_EMPTY_KEY_BASE + 4)
+                || (x >= view::ID_QUICK_KEY_BASE && x < view::ID_QUICK_KEY_BASE + 4) => {
+                let idx = if x >= view::ID_QUICK_KEY_BASE {
+                    (x - view::ID_QUICK_KEY_BASE) as usize
+                } else {
+                    (x - view::ID_EMPTY_KEY_BASE) as usize
+                };
+                let key = empty::COMMANDS[idx].key;
                 match config::toggle_empty_key(key) {
                     Ok(v) => { self.empty_keys = v; }
                     Err(e) => self.notify(format!("Schedule command failed: {}", e), true),
                 }
             }
+            view::ID_QUICK_RUN => self.run_scheduled_empty(true),
             _ => {}
         }
     }
@@ -956,6 +964,37 @@ impl App {
             GetCursorPos(&mut pt);
             TrackPopupMenu(m, 0, pt.x, pt.y, 0, self.hwnd, std::ptr::null());
             DestroyMenu(m);
+        }
+    }
+
+    /// Left-click popup while hidden: one tap to restore, one tap to quit.
+    fn tray_exit_menu(&mut self) {
+        unsafe {
+            let m = CreatePopupMenu();
+            AppendMenuW(m, 0, TRAY_RESTORE, win::to_wide("Open RAMMap RS").as_ptr());
+            AppendMenuW(m, 0x800, 0, std::ptr::null());
+            AppendMenuW(m, 0, TRAY_EXIT, win::to_wide("Exit RAMMap RS").as_ptr());
+            SetForegroundWindow(self.hwnd);
+            let mut pt = POINT { x: 0, y: 0 };
+            GetCursorPos(&mut pt);
+            TrackPopupMenu(m, 0, pt.x, pt.y, 0, self.hwnd, std::ptr::null());
+            DestroyMenu(m);
+        }
+    }
+
+    /// Geometry is only trustworthy while the window is visible.
+    fn save_window_geometry(&self, hwnd: isize) {
+        unsafe {
+            if IsWindowVisible(hwnd) == 0 {
+                return;
+            }
+            let mut rc: RECT = std::mem::zeroed();
+            if GetWindowRect(hwnd, &mut rc) != 0 {
+                let _ = config::set_dword(config::SETTINGS_KEY, "WinX", rc.left.max(0) as u32);
+                let _ = config::set_dword(config::SETTINGS_KEY, "WinY", rc.top.max(0) as u32);
+                let _ = config::set_dword(config::SETTINGS_KEY, "WinW", (rc.right - rc.left).max(320) as u32);
+                let _ = config::set_dword(config::SETTINGS_KEY, "WinH", (rc.bottom - rc.top).max(240) as u32);
+            }
         }
     }
 
@@ -1374,7 +1413,7 @@ unsafe extern "system" fn wnd_proc(hwnd: isize, msg: u32, wparam: usize, lparam:
                         InvalidateRect(hwnd, std::ptr::null(), 0);
                     }
                     TRAY_EXIT => {
-                        PostMessageW(hwnd, WM_CLOSE, 0, 0);
+                        PostMessageW(hwnd, WM_APP_EXIT, 0, 0);
                     }
                     _ => {}
                 }
@@ -1385,7 +1424,7 @@ unsafe extern "system" fn wnd_proc(hwnd: isize, msg: u32, wparam: usize, lparam:
             let app = app_ptr(hwnd);
             if !app.is_null() {
                 match lparam as u32 {
-                    0x0203 => (*app).restore(),
+                    0x0202 => (*app).tray_exit_menu(),
                     0x0205 => (*app).tray_menu(),
                     _ => {}
                 }
@@ -1393,12 +1432,21 @@ unsafe extern "system" fn wnd_proc(hwnd: isize, msg: u32, wparam: usize, lparam:
             0
         }
         WM_CLOSE => {
-            let mut rc: RECT = unsafe { std::mem::zeroed() };
-            if unsafe { GetWindowRect(hwnd, &mut rc) } != 0 {
-                let _ = config::set_dword(config::SETTINGS_KEY, "WinX", rc.left.max(0) as u32);
-                let _ = config::set_dword(config::SETTINGS_KEY, "WinY", rc.top.max(0) as u32);
-                let _ = config::set_dword(config::SETTINGS_KEY, "WinW", (rc.right - rc.left).max(320) as u32);
-                let _ = config::set_dword(config::SETTINGS_KEY, "WinH", (rc.bottom - rc.top).max(240) as u32);
+            // The titlebar X now minimises to the tray. Real exit is a separate message.
+            let app = app_ptr(hwnd);
+            if !app.is_null() {
+                (*app).save_window_geometry(hwnd);
+                (*app).tray_add();
+                (*app).minimized = true;
+                ShowWindow(hwnd, SW_HIDE);
+                log("close button minimized to tray");
+            }
+            0
+        }
+        WM_APP_EXIT => {
+            let app = app_ptr(hwnd);
+            if !app.is_null() {
+                (*app).save_window_geometry(hwnd);
             }
             DestroyWindow(hwnd);
             0
@@ -1737,6 +1785,27 @@ unsafe fn gui_selftest(out_path: &str) -> i32 {
         check!(app.last_empty.is_some() && app.toast.is_some(), "Run-now executes the selected Empty commands");
     } else {
         check!(app.toast.is_some(), "Run-now reports the Administrator requirement");
+    }
+
+    // Quick Empty row on the main toolbar uses the same persisted selection.
+    let quick_hits = (0..4u16)
+        .filter(|i| app.hits.iter().any(|h| h.id == view::ID_QUICK_KEY_BASE + i))
+        .count();
+    check!(quick_hits == 4, "Main toolbar exposes all four quick Empty chips");
+    check!(app.hits.iter().any(|h| h.id == view::ID_QUICK_RUN), "Main toolbar exposes quick Run now");
+    let quick_toggle = app.press(view::ID_QUICK_KEY_BASE + off_idx as u16);
+    offscreen_paint(&mut app, 1180, 780);
+    check!(quick_toggle, "Quick chip is clickable from the main toolbar");
+    check!(
+        config::get_string(config::SETTINGS_KEY, config::EMPTY_KEYS_KEY).unwrap_or_default() == app.empty_keys,
+        "Quick chip persists EmptyKeys to HKCU"
+    );
+    app.press(view::ID_QUICK_RUN);
+    offscreen_paint(&mut app, 1180, 780);
+    if admin {
+        check!(app.last_empty.is_some() && app.toast.is_some(), "Quick Run now executes the selected Empty commands");
+    } else {
+        check!(app.toast.is_some(), "Quick Run now reports the Administrator requirement");
     }
 
     // Language modes and exit persistence.

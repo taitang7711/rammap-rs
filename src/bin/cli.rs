@@ -335,7 +335,7 @@ fn main() {
         return;
     }
     if args.is_empty() {
-        println!("RAMMap RS CLI 0.3.1");
+        println!("RAMMap RS CLI 0.3.2");
         println!("usage: rammap-cli <info|snapshot|refresh-test|autorun|empty|schedule|colors|find|config|selftest> [options]");
         println!("  snapshot [--json] [--save FILE] [--load FILE]");
         println!("  refresh-test [--interval SEC] [--rounds N]");
@@ -350,7 +350,7 @@ fn main() {
     match args[0].as_str() {
         "info" => {
             let s = collector::collect().ok();
-            println!("rammap-rs 0.3.1 (Rust native Win32)");
+            println!("rammap-rs 0.3.2 (Rust native Win32)");
             println!("admin = {}", unsafe { win::IsUserAnAdmin() });
             println!("autorun = {}", config::autorun_status());
             if let Some(s) = s { print_snapshot(&s, false); }

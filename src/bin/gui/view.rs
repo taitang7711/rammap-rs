@@ -48,6 +48,9 @@ pub const ID_EMPTY_KEY_BASE: u16 = 115;
 pub const ID_EMPTY_RUN_NOW: u16 = 119;
 pub const ID_LANG_EN: u16 = 120;
 pub const ID_LANG_VI: u16 = 121;
+// Main-toolbar quick Empty chips and their Run-now button.
+pub const ID_QUICK_KEY_BASE: u16 = 122;
+pub const ID_QUICK_RUN: u16 = 126;
 pub const ROW_BASE: u16 = 500;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -189,7 +192,7 @@ impl App {
         let chip = R::new(tx + brand_w, th / 2 - d.px(9.0), d.px(44.0), d.px(18.0));
         d.round(chip, d.px(9.0) as f32, p.panel_soft);
         d.stroke_round(chip, d.px(9.0) as f32, p.line_soft, 1.0);
-        d.text_center("v0.3.1", chip, d.f.caption, p.text_muted);
+        d.text_center("v0.3.2", chip, d.f.caption, p.text_muted);
 
         let bw = d.px(46.0);
         let buttons = [(ID_CLOSE, I_CLOSE, true), (ID_MAX, I_MAXIMIZE, false), (ID_MIN, I_MINIMIZE, false)];
@@ -289,7 +292,40 @@ impl App {
         self.button(d, hits, empty_r, ID_EMPTY, Some(I_BOLT), self.tr("Empty", "Dọn"), Btn::Primary);
         self.icon_button(d, hits, settings_r, ID_SETTINGS, I_SLIDERS);
 
-        y += d.px(64.0);
+        // Quick Empty row: four persisted command chips plus a one-click Run now.
+        let qy = y + d.px(52.0);
+        let qh = d.px(28.0);
+        let gap = d.px(6.0);
+        let run_w = d.px(104.0);
+        let chip_w = ((cw - run_w - gap * 5) / 4).clamp(d.px(58.0), d.px(122.0));
+        let keys = ["ew", "em", "et", "e0"];
+        let labels = [
+            self.tr("WS", "WS"),
+            self.tr("Modified", "Đã sửa"),
+            self.tr("Standby", "Dự phòng"),
+            self.tr("Priority 0", "P0"),
+        ];
+        for i in 0..4usize {
+            let cr = R::new(x + (i as i32) * (chip_w + gap), qy, chip_w, qh);
+            let id = ID_QUICK_KEY_BASE + i as u16;
+            let on = self.empty_keys.split(',').any(|k| k == keys[i]);
+            if on {
+                d.round(cr, d.px(7.0) as f32, p.accent_soft);
+                d.stroke_round(cr, d.px(7.0) as f32, p.accent, 1.0);
+            } else if self.hover == id {
+                d.round(cr, d.px(7.0) as f32, p.panel_soft);
+            } else {
+                d.stroke_round(cr, d.px(7.0) as f32, p.line_soft, 1.0);
+            }
+            d.fill_circle(cr.x + d.px(10.0), cr.cy(), d.px(6.0), if on { p.accent } else { p.text_muted });
+            d.text_left(labels[i], R::new(cr.x + d.px(18.0), cr.y, cr.w - d.px(22.0), cr.h),
+                d.f.small, if on { p.text } else { p.text_dim });
+            hits.push(Hit { id, r: cr });
+        }
+        let run_r = R::new(x + 4i32 * (chip_w + gap), qy, run_w, qh);
+        self.button(d, hits, run_r, ID_QUICK_RUN, Some(I_BOLT), self.tr("Run now", "Chạy ngay"), Btn::Primary);
+
+        y += d.px(96.0);
         if self.section <= 5 {
             let card = R::new(x, y, cw, d.px(theme::SUMMARY_H as f32));
             self.paint_summary(d, card);
