@@ -189,7 +189,7 @@ impl App {
         let chip = R::new(tx + brand_w, th / 2 - d.px(9.0), d.px(44.0), d.px(18.0));
         d.round(chip, d.px(9.0) as f32, p.panel_soft);
         d.stroke_round(chip, d.px(9.0) as f32, p.line_soft, 1.0);
-        d.text_center("v0.3.0", chip, d.f.caption, p.text_muted);
+        d.text_center("v0.3.1", chip, d.f.caption, p.text_muted);
 
         let bw = d.px(46.0);
         let buttons = [(ID_CLOSE, I_CLOSE, true), (ID_MAX, I_MAXIMIZE, false), (ID_MIN, I_MINIMIZE, false)];
@@ -696,7 +696,8 @@ impl App {
         d.text_left(self.tr("STARTUP", "KHỞI ĐỘNG"), R::new(r.x + pad, y, col_w, d.px(16.0)), d.f.caption, p.text_muted);
         y += d.px(20.0);
         let row4 = R::new(r.x + pad, y, col_w, row_h);
-        self.row_label(d, row4, self.tr("Run at Windows startup", "Chạy cùng Windows"), Some("HKCU\\…\\Run\\RamMapRs"));
+        self.row_label(d, row4, self.tr("Run at Windows startup", "Chạy cùng Windows"),
+            Some(self.tr("Task Scheduler - highest privileges", "Task Scheduler - quyền cao nhất")));
         self.switch(d, row4.split_right(d.px(38.0)), self.autorun);
         hits.push(Hit { id: ID_AUTORUN, r: row4 });
         y += row_h;
@@ -739,9 +740,11 @@ impl App {
 
         // Footer note
         let note = if self.autorun {
-            self.tr("Starts with Windows. Changes save to HKCU immediately.", "Khởi động cùng Windows. Thay đổi được lưu ngay vào HKCU.")
+            self.tr("Logon task runs elevated, so Empty works after restart. Settings save to HKCU immediately.",
+                "Tác vụ khi đăng nhập chạy với quyền cao, nên dọn bộ nhớ vẫn hoạt động sau khởi động lại. Cài đặt lưu ngay vào HKCU.")
         } else {
-            self.tr("Changes save to HKCU immediately.", "Thay đổi được lưu ngay vào HKCU.")
+            self.tr("Enable to register an elevated logon task. Settings save to HKCU immediately.",
+                "Bật để đăng ký tác vụ đăng nhập với quyền cao. Cài đặt lưu ngay vào HKCU.")
         };
         d.text_wrap(note, R::new(r.x + pad, r.bottom() - d.px(52.0), col_w, d.px(34.0)), d.f.caption, p.text_muted);
     }

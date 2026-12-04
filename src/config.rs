@@ -1,9 +1,16 @@
 use crate::win::*;
+use std::os::windows::process::CommandExt;
+use std::process::{Command, Output};
 
 pub const SETTINGS_KEY: &str = "Software\\RamMapRs";
 pub const COLORS_KEY: &str = "Software\\RamMapRs\\ColorMap";
 pub const RUN_KEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 pub const RUN_VALUE: &str = "RamMapRs";
+/// Logon task created with /RL HIGHEST: starts elevated without a UAC prompt.
+pub const AUTORUN_TASK: &str = "RamMapRs-Startup";
+/// Scratch task name used by the automated tests; never touches the real one.
+pub const AUTORUN_TEST_TASK: &str = "RamMapRs-Autorun-Test";
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 pub const EMPTY_SCHEDULE_KEY: &str = "EmptySchedule";
 pub const EMPTY_INTERVAL_KEY: &str = "EmptyIntervalSec";
 pub const EMPTY_KEYS_KEY: &str = "EmptyKeys";
@@ -88,20 +95,84 @@ pub fn delete_value(key: &str, name: &str) -> Result<(), String> {
     }
 }
 
+/// Command line stored in the logon task. `--minimized` hides the window to the tray.
+pub fn autorun_command(exe: &str, minimized: bool) -> String {
+    if minimized { format!("\"{}\" --minimized", exe) } else { format!("\"{}\"", exe) }
+}
+
+fn schtasks(args: &[&str]) -> Result<Output, String> {
+    Command::new("schtasks.exe")
+        .args(args)
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .map_err(|e| format!("schtasks launch failed: {}", e))
+}
+
+fn output_text(out: &Output) -> String {
+    let mut s = String::from_utf8_lossy(&out.stdout).into_owned();
+    s.push_str(&String::from_utf8_lossy(&out.stderr));
+    s.trim().to_string()
+}
+
+/// Creates (or replaces) a logon task that runs the app with the highest
+/// privileges. `/RL HIGHEST` requires the calling process to be elevated;
+/// the GUI manifest requests that token at launch.
+pub fn create_autorun_task(task: &str, exe: &str, minimized: bool) -> Result<String, String> {
+    let tr = autorun_command(exe, minimized);
+    let out = schtasks(&[
+        "/Create", "/TN", task, "/TR", tr.as_str(),
+        "/SC", "ONLOGON", "/RL", "HIGHEST", "/F",
+    ])?;
+    if !out.status.success() {
+        return Err(format!("schtasks /Create failed: {}", output_text(&out)));
+    }
+    Ok(tr)
+}
+
+pub fn delete_autorun_task(task: &str) -> Result<(), String> {
+    let out = schtasks(&["/Delete", "/TN", task, "/F"])?;
+    if out.status.success() || out.status.code() == Some(1) {
+        // schtasks returns 1 when the task is already absent.
+        Ok(())
+    } else {
+        Err(format!("schtasks /Delete failed: {}", output_text(&out)))
+    }
+}
+
+pub fn autorun_task_exists(task: &str) -> bool {
+    match schtasks(&["/Query", "/TN", task, "/FO", "CSV", "/NH"]) {
+        Ok(out) => out.status.success()
+            && String::from_utf8_lossy(&out.stdout).contains(task),
+        Err(_) => false,
+    }
+}
+
 pub fn enable_autorun(exe: &str, minimized: bool) -> Result<String, String> {
-    let cmd = if minimized { format!("\"{}\" --minimized", exe) } else { format!("\"{}\"", exe) };
-    set_string(RUN_KEY, RUN_VALUE, &cmd)?;
+    let cmd = create_autorun_task(AUTORUN_TASK, exe, minimized)?;
+    // Upgrade legacy installs: one elevated task replaces the old Run entry.
+    let _ = delete_value(RUN_KEY, RUN_VALUE);
     set_dword(SETTINGS_KEY, "Autorun", 1)?;
+    set_dword(SETTINGS_KEY, "AutorunMode", 2)?; // 2 = Task Scheduler / HIGHEST
     Ok(cmd)
 }
 
 pub fn disable_autorun() -> Result<(), String> {
-    delete_value(RUN_KEY, RUN_VALUE)?;
-    set_dword(SETTINGS_KEY, "Autorun", 0)
+    let removed = delete_autorun_task(AUTORUN_TASK);
+    let _ = delete_value(RUN_KEY, RUN_VALUE);
+    set_dword(SETTINGS_KEY, "Autorun", 0)?;
+    set_dword(SETTINGS_KEY, "AutorunMode", 0)?;
+    removed
 }
 
 pub fn autorun_status() -> String {
-    match get_string(RUN_KEY, RUN_VALUE) { Ok(v) => v, Err(_) => "(disabled)".to_string() }
+    if autorun_task_exists(AUTORUN_TASK) {
+        format!("Task Scheduler: {} (highest privileges)", AUTORUN_TASK)
+    } else {
+        match get_string(RUN_KEY, RUN_VALUE) {
+            Ok(v) => format!("legacy HKCU Run (not elevated): {}", v),
+            Err(_) => "(disabled)".to_string(),
+        }
+    }
 }
 
 /// Scheduled empty is on by default, every 30 minutes, purging the standby list.

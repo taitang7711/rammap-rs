@@ -120,4 +120,24 @@ extern "system" {
 #[link(name = "shell32")]
 extern "system" {
     pub fn IsUserAnAdmin() -> i32;
+    pub fn ShellExecuteW(hwnd: isize, operation: *const u16, file: *const u16,
+        parameters: *const u16, directory: *const u16, show: i32) -> isize;
+}
+
+/// Re-launches the current executable through UAC with the supplied arguments.
+/// Returns false only when the shell refused to start the elevated copy.
+pub fn elevate_current(args: &[String]) -> bool {
+    if unsafe { IsUserAnAdmin() } != 0 { return true; }
+    let Ok(exe) = std::env::current_exe() else { return false; };
+    let file = exe.to_string_lossy().into_owned();
+    let params = args.iter().map(|a| {
+        if a.contains(' ') || a.contains('"') {
+            format!("\"{}\"", a.replace('"', "\\\""))
+        } else { a.clone() }
+    }).collect::<Vec<_>>().join(" ");
+    let op = to_wide("runas");
+    let f = to_wide(file);
+    let p = to_wide(params);
+    let par = if args.is_empty() { std::ptr::null() } else { p.as_ptr() };
+    unsafe { ShellExecuteW(0, op.as_ptr(), f.as_ptr(), par, std::ptr::null(), 1) > 32 }
 }

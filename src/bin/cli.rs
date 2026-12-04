@@ -108,7 +108,13 @@ fn cmd_autorun(args: &[String]) {
             Ok(()) => println!("PASS autorun disable"),
             Err(e) => { println!("FAIL autorun disable: {}", e); std::process::exit(1); }
         },
-        _ => println!("autorun status = {}", config::autorun_status()),
+        status => {
+            println!("autorun status = {}", config::autorun_status());
+            println!("  admin = {}  task = {}",
+                unsafe { win::IsUserAnAdmin() },
+                config::autorun_task_exists(config::AUTORUN_TASK));
+            let _ = status;
+        }
     }
 }
 
@@ -322,12 +328,18 @@ fn cmd_selftest() {
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
+    if unsafe { win::IsUserAnAdmin() } == 0
+        && !args.iter().any(|a| a == "--dry-run" || a == "--render" || a == "--gui-selftest")
+        && win::elevate_current(&args)
+    {
+        return;
+    }
     if args.is_empty() {
-        println!("RAMMap RS CLI 0.3.0");
+        println!("RAMMap RS CLI 0.3.1");
         println!("usage: rammap-cli <info|snapshot|refresh-test|autorun|empty|schedule|colors|find|config|selftest> [options]");
         println!("  snapshot [--json] [--save FILE] [--load FILE]");
         println!("  refresh-test [--interval SEC] [--rounds N]");
-        println!("  autorun <enable|disable|status> [--exe PATH] [--minimized]");
+        println!("  autorun <enable|disable|status> [--exe PATH] [--minimized]  (elevated Task Scheduler task)");
         println!("  empty <ew|em|et|e0|list> [--dry-run]");
         println!("  schedule <status|enable|disable|set-minutes N|set-keys ks|run|test SEC ROUNDS>");
         println!("  colors <get|init|set NAME HEX>");
@@ -338,7 +350,7 @@ fn main() {
     match args[0].as_str() {
         "info" => {
             let s = collector::collect().ok();
-            println!("rammap-rs 0.3.0 (Rust native Win32)");
+            println!("rammap-rs 0.3.1 (Rust native Win32)");
             println!("admin = {}", unsafe { win::IsUserAnAdmin() });
             println!("autorun = {}", config::autorun_status());
             if let Some(s) = s { print_snapshot(&s, false); }

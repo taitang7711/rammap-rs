@@ -15,7 +15,7 @@ English: a native Windows memory monitor in Rust with a custom-drawn Win32/GDI+ 
 - Snapshot `.rmp` dạng XML riêng: lưu/mở qua CLI hoặc hộp thoại.
 - Dark/Light, song ngữ **Tiếng Việt / English** (mặc định Tiếng Việt), bảng màu tuỳ chỉnh.
 - Lưu toàn bộ cấu hình trong `HKCU\Software\RamMapRs` khi đóng ứng dụng.
-- Khởi động cùng Windows (HKCU Run), chế độ `--minimized`, thu nhỏ xuống system tray.
+- Khởi động cùng Windows qua Task Scheduler (`ONLOGON` + `/RL HIGHEST`, quyền Administrator), chế độ `--minimized`, thu nhỏ xuống system tray. Khi mở bằng tay, ứng dụng tự yêu cầu UAC.
 - Icon 9 kích thước 16→256 px, nhúng vào exe qua windres.
 
 ## Xem giao diện
@@ -32,7 +32,7 @@ Cùng màn hình ở chế độ English:
 
 Cài đặt ngôn ngữ/khởi động và lập lịch Empty:
 
-![Settings drawer](shots/030-drawer-vi.png)
+![Settings drawer với tuỳ chọn khởi động quyền cao nhất](shots/031-drawer-vi.png)
 
 ![Schedule tab](shots/030-schedule-vi.png)
 
@@ -40,9 +40,9 @@ Xem thêm ảnh dark/light, menu Empty và ảnh đối chiếu RAMMap gốc tro
 
 ## Tải xuống nhanh
 
-- [Bộ cài MSI x64](https://github.com/taitang7711/rammap-rs/releases/download/v0.3.0/RAMMapRS-0.3.0-x64.msi) — khuyến nghị.
-- [Bản portable ZIP](https://github.com/taitang7711/rammap-rs/releases/download/v0.3.0/RAMMapRS-0.3.0-x64-portable.zip) — gồm `rammap-rs.exe` và `rammap-cli.exe`.
-- [Tất cả file của bản v0.3.0](https://github.com/taitang7711/rammap-rs/releases/tag/v0.3.0), có kèm `SHA256SUMS-v0.3.0.txt`.
+- [Bộ cài MSI x64](https://github.com/taitang7711/rammap-rs/releases/download/v0.3.1/RAMMapRS-0.3.1-x64.msi) — khuyến nghị.
+- [Bản portable ZIP](https://github.com/taitang7711/rammap-rs/releases/download/v0.3.1/RAMMapRS-0.3.1-x64-portable.zip) — gồm `rammap-rs.exe` và `rammap-cli.exe`.
+- [Tất cả file của bản v0.3.1](https://github.com/taitang7711/rammap-rs/releases/tag/v0.3.1), có kèm `SHA256SUMS-v0.3.1.txt`.
 
 ## Build
 
@@ -61,7 +61,7 @@ Chạy nhanh:
 .\target\release\rammap-rs.exe --minimized
 .\target\release\rammap-cli.exe selftest
 .\target\release\rammap-cli.exe config
-.\target\release\rammap-rs.exe --gui-selftest docs\gui-selftest-030.txt
+.\target\release\rammap-rs.exe --gui-selftest docs\gui-selftest-v031.txt
 ```
 
 Đóng gói MSI (WiX 5):
@@ -70,7 +70,7 @@ Chạy nhanh:
 wix build installer\Product.wxs `
   -d ExePath=target\release\rammap-rs.exe `
   -d IconPath=assets\rammap.ico `
-  -o RAMMapRS-0.3.0-x64.msi
+  -o RAMMapRS-0.3.1-x64.msi
 ```
 
 ## Cấu hình
@@ -81,7 +81,7 @@ Khoá registry `HKCU\Software\RamMapRs`: `AutoRefresh`, `Interval` (giây), `Pau
 
 - `docs/FINAL-EVIDENCE.md` — 25 vòng test, bảng 32 chức năng/minh chứng.
 - `docs/REPORT.md` — báo cáo reverse-engineering RAMMap v1.63.
-- `docs/EVIDENCE-*-030.txt`, `docs/gui-selftest-030.txt` — log kiểm thử thật.
+- `docs/EVIDENCE-*-030.txt`, `docs/gui-selftest-030.txt`, `docs/gui-selftest-v031.txt`, `docs/RELEASE-NOTES-v0.3.1.md` — log/minh chứng kiểm thử thật.
 - `shots/` — ảnh giao diện 1180×780 (VI/EN, drawer, schedule, dark/light), ảnh đối chiếu `compare.png`.
 - `assets/icon-preview.png` — thang icon 16→256 px.
 

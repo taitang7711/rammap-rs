@@ -655,16 +655,16 @@ impl App {
                 self.autorun = !self.autorun;
                 if self.autorun {
                     match config::enable_autorun(&self.exe, self.start_minimized) {
-                        Ok(cmd) => self.notify(format!("Starts with Windows: {}", cmd), false),
+                        Ok(cmd) => self.notify(format!("Elevated startup task registered: {}", cmd), false),
                         Err(e) => {
                             self.autorun = false;
-                            self.notify(format!("Could not register startup: {}", e), true);
+                            self.notify(format!("Could not register elevated startup: {}", e), true);
                         }
                     }
                 } else {
                     match config::disable_autorun() {
-                        Ok(()) => self.notify("Startup entry removed", false),
-                        Err(e) => self.notify(format!("Could not remove startup: {}", e), true),
+                        Ok(()) => self.notify("Elevated startup task removed", false),
+                        Err(e) => self.notify(format!("Could not remove startup task: {}", e), true),
                     }
                 }
             }
@@ -1607,7 +1607,7 @@ unsafe fn gui_selftest(out_path: &str) -> i32 {
     }
     let run_before = config::autorun_status();
     let start_min_before = app.start_minimized;
-    if run_before.contains("rammap-rs.exe") {
+    if config::autorun_task_exists(config::AUTORUN_TASK) || run_before.contains("rammap-rs.exe") {
         let _ = config::disable_autorun();
         app.autorun = false;
     }
@@ -1616,14 +1616,14 @@ unsafe fn gui_selftest(out_path: &str) -> i32 {
     let run_cmd = config::autorun_status();
     let toast = app.toast.as_ref().map(|t| t.0.clone()).unwrap_or_default();
     check!(
-        run_on && app.autorun && run_cmd.contains("rammap-rs.exe") && run_cmd.contains("--minimized"),
-        &format!("Start with Windows registers HKCU Run entry with --minimized (press={} state={} cmd={:?} toast={:?})", run_on, app.autorun, run_cmd, toast)
+        run_on && app.autorun && config::autorun_task_exists(config::AUTORUN_TASK) && run_cmd.contains("highest privileges"),
+        &format!("Start with Windows registers elevated logon task (press={} state={} cmd={:?} toast={:?})", run_on, app.autorun, run_cmd, toast)
     );
     let run_off = app.press(view::ID_AUTORUN);
     offscreen_paint(&mut app, 1180, 780);
     check!(
-        run_off && !app.autorun && !config::autorun_status().contains("rammap-rs.exe"),
-        &format!("Start with Windows checkbox removes the Run entry again (press={} cmd={:?})", run_off, config::autorun_status())
+        run_off && !app.autorun && !config::autorun_task_exists(config::AUTORUN_TASK),
+        &format!("Start with Windows checkbox removes the elevated task again (press={} cmd={:?})", run_off, config::autorun_status())
     );
 
     let dark_before = app.dark;
@@ -1790,7 +1790,7 @@ unsafe fn gui_selftest(out_path: &str) -> i32 {
     app.press(view::ID_SET_CLOSE);
     offscreen_paint(&mut app, 1180, 780);
 
-    if run_before.contains("rammap-rs.exe") {
+    if run_before.contains("highest privileges") || run_before.contains("rammap-rs.exe") {
         let _ = config::enable_autorun(&app.exe, start_min_before);
     }
     app.start_minimized = start_min_before;
@@ -1821,6 +1821,14 @@ unsafe fn gui_selftest(out_path: &str) -> i32 {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    // Headless harness modes stay non-elevated; every real launch requests
+    // Administrator so the Empty commands and startup task work immediately.
+    if unsafe { win::IsUserAnAdmin() } == 0
+        && !args.iter().any(|a| a == "--gui-selftest" || a == "--render")
+        && win::elevate_current(&args[1..])
+    {
+        return;
+    }
     if args.iter().any(|a| a == "--gui-selftest") {
         let out = args
             .iter()

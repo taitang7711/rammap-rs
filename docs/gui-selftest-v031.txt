@@ -1,0 +1,39 @@
+GUI-SELFTEST 01 PASS collect returns live processes
+GUI-SELFTEST 02 PASS sidebar opens section 0 (Overview)
+GUI-SELFTEST 03 PASS sidebar opens section 1 (Processes)
+GUI-SELFTEST 04 PASS sidebar opens section 2 (Priority summary)
+GUI-SELFTEST 05 PASS sidebar opens section 3 (Physical pages)
+GUI-SELFTEST 06 PASS sidebar opens section 4 (Physical ranges)
+GUI-SELFTEST 07 PASS sidebar opens section 5 (File summary)
+GUI-SELFTEST 08 PASS sidebar opens section 6 (Details)
+GUI-SELFTEST 09 PASS Refresh button re-samples memory counters
+GUI-SELFTEST 10 PASS Refresh shows confirmation toast
+GUI-SELFTEST 11 PASS Settings drawer opens from the header
+GUI-SELFTEST 12 PASS Auto-refresh checkbox toggles
+GUI-SELFTEST 13 PASS Auto-refresh state persists to HKCU\Software\RamMapRs
+GUI-SELFTEST 14 PASS Interval +/- steps the scheduler by one second
+GUI-SELFTEST 15 PASS Pause-when-minimized checkbox toggles
+GUI-SELFTEST 16 PASS Start with Windows registers elevated logon task (press=true state=true cmd="Task Scheduler: RamMapRs-Startup (highest privileges)" toast="Elevated startup task registered: \"G:\\Code\\NghienCuu\\RAMMap-RE-Analysis\\rammap-rs\\target\\release\\rammap-rs.exe\" --minimized")
+GUI-SELFTEST 17 PASS Start with Windows checkbox removes the elevated task again (press=true cmd="(disabled)")
+GUI-SELFTEST 18 PASS Theme switch repaints in both modes
+GUI-SELFTEST 19 PASS Save and reopen snapshot keeps every counter
+GUI-SELFTEST 20 PASS Close button dismisses the settings drawer
+GUI-SELFTEST 21 PASS Empty menu lists four cache commands
+GUI-SELFTEST 22 PASS Driver re-check reports FileInfo state
+GUI-SELFTEST 23 PASS Column header click sorts by PID
+GUI-SELFTEST 24 PASS Find field focuses the process filter
+GUI-SELFTEST 25 PASS View-all footer jumps to the process list
+GUI-SELFTEST 26 PASS Settings opens the Schedule tab
+GUI-SELFTEST 27 PASS Schedule tab exposes all four cache commands
+GUI-SELFTEST 28 PASS Schedule on/off switch toggles
+GUI-SELFTEST 29 PASS Schedule flag persists to HKCU
+GUI-SELFTEST 30 PASS Schedule interval steps one minute and moves the timer
+GUI-SELFTEST 31 PASS Schedule interval persists to HKCU
+GUI-SELFTEST 32 PASS Command chip changes the selected cache list
+GUI-SELFTEST 33 PASS Selected commands persist to HKCU
+GUI-SELFTEST 34 PASS Run-now executes the selected Empty commands
+GUI-SELFTEST 35 PASS English mode button persists Language=0
+GUI-SELFTEST 36 PASS Vietnamese mode button persists Language=1
+GUI-SELFTEST 37 PASS Default language is Vietnamese when unset
+GUI-SELFTEST 38 PASS persist_all writes language, section, sort and other settings on exit
+GUI-SELFTEST: ALL PASS (38/38)

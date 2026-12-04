@@ -379,7 +379,7 @@ impl App {
         }
         y += d.px(12.0);
         d.text_left(
-            "Tác giả: Tài Tăng · RAMMap RS 0.3.0",
+            "Tác giả: Tài Tăng · RAMMap RS 0.3.1",
             R::new(lb.x + pad, y, lb.w - pad * 2, d.px(16.0)),
             d.f.caption,
             p.text_muted,
