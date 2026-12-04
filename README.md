@@ -89,7 +89,7 @@ Khoá registry `HKCU\Software\RamMapRs`: `AutoRefresh`, `Interval` (giây), `Pau
 - `docs/FINAL-EVIDENCE.md` — 25 vòng test, bảng 32 chức năng/minh chứng.
 - `docs/REPORT.md` — báo cáo reverse-engineering RAMMap v1.63.
 - `docs/EVIDENCE-*-030.txt`, `docs/gui-selftest-030.txt`, `docs/gui-selftest-v031.txt`, `docs/gui-selftest-v032.txt`, `docs/RELEASE-NOTES-v0.3.1.md`, `docs/RELEASE-NOTES-v0.3.2.md`, `docs/SHA256SUMS-v0.3.2.txt` — log/minh chứng kiểm thử thật.
-- `shots/` — ảnh giao diện 1180×780 (VI/EN, drawer, schedule, dark/light), ảnh đối chiếu `compare.png`.
+- `shots/` — ảnh giao diện 1180×780 (VI/EN, drawer, schedule, dark/light), ảnh đối chiếu `compare.png`, ảnh QA trang docs `docs-v032-desktop.png` / `docs-v032-mobile.png`.
 - `assets/icon-preview.png` — thang icon 16→256 px.
 
 ## Giới hạn
