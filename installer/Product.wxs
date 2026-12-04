@@ -2,7 +2,7 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="RAMMap RS"
            Manufacturer="Tài Tăng"
-           Version="0.3.2"
+           Version="0.3.3"
            UpgradeCode="C0D9E4A2-6F31-4C7B-8A5D-2E9F1B3A7C40"
            Language="1033"
            Codepage="65001"
@@ -13,6 +13,7 @@
     <MediaTemplate EmbedCab="yes" />
     <Icon Id="MainIcon" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="MainIcon" />
+    <CustomAction Id="LaunchApplication" FileRef="MainExeFile" ExeCommand="" Execute="immediate" Impersonate="yes" Return="asyncNoWait" />
     <StandardDirectory Id="ProgramFiles64Folder">
         <Directory Id="INSTALLFOLDER" Name="RAMMap RS">
           <Component Id="MainExe" Guid="9E3B27A1-4D5C-4E6F-9A11-73B2C8D0E4F1">
@@ -29,9 +30,19 @@
           </Component>
         </Directory>
     </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder">
+          <Component Id="DesktopShortcut" Guid="6B2A0C74-5D1E-4F83-9A6C-2B7D4E8F1A93">
+            <Shortcut Id="DesktopShortcutExe" Name="RAMMap RS" Description="RAMMap RS - Tài Tăng" Target="[INSTALLFOLDER]rammap-rs.exe" WorkingDirectory="INSTALLFOLDER" Icon="MainIcon" />
+            <RegistryValue Root="HKCU" Key="Software\RAMMap RS" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+    </StandardDirectory>
     <Feature Id="ProductFeature" Title="RAMMap RS" Level="1">
       <ComponentRef Id="MainExe" />
       <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
     </Feature>
+    <InstallExecuteSequence>
+      <Custom Action="LaunchApplication" After="InstallFinalize" Condition="NOT Installed AND NOT WIX_UPGRADE_DETECTED" />
+    </InstallExecuteSequence>
   </Package>
 </Wix>

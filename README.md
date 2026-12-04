@@ -25,31 +25,33 @@ Trang giới thiệu trực tuyến: **https://taitang7711.github.io/rammap-rs/*
 
 Giao diện chính (Tiếng Việt):
 
-![RAMMap RS - Overview tiếng Việt](shots/030-main-vi.png)
+![RAMMap RS - Overview tiếng Việt](docs/shots/030-main-vi.png)
 
 Cùng màn hình ở chế độ English:
 
-![RAMMap RS - Overview English](shots/030-main-en.png)
+![RAMMap RS - Overview English](docs/shots/030-main-en.png)
 
 Cài đặt ngôn ngữ/khởi động và lập lịch Empty:
 
-![Settings drawer với tuỳ chọn khởi động quyền cao nhất](shots/031-drawer-vi.png)
+![Settings drawer với tuỳ chọn khởi động quyền cao nhất](docs/shots/031-drawer-vi.png)
 
-![Schedule tab](shots/030-schedule-vi.png)
+![Schedule tab](docs/shots/030-schedule-vi.png)
 
-Thanh công cụ nhanh v0.3.2 — chọn lệnh Empty và bấm Chạy ngay:
+Thanh công cụ nhanh v0.3.3 — chọn lệnh Empty và bấm Chạy ngay:
 
-![Quick Empty toolbar tiếng Việt](shots/032-quick-vi.png)
+![Quick Empty toolbar tiếng Việt](docs/shots/032-quick-vi.png)
 
-![Quick Empty toolbar English](shots/032-quick-en.png)
+![Quick Empty toolbar English](docs/shots/032-quick-en.png)
 
-Xem thêm ảnh dark/light, menu Empty và ảnh đối chiếu RAMMap gốc trong thư mục [`shots/`](shots/).
+Xem thêm ảnh dark/light, menu Empty và ảnh đối chiếu RAMMap gốc trong thư mục [`docs/shots/`](docs/shots/).
 
 ## Tải xuống nhanh
 
-- [Bộ cài MSI x64](https://github.com/taitang7711/rammap-rs/releases/download/v0.3.2/RAMMapRS-0.3.2-x64.msi) — khuyến nghị.
-- [Bản portable ZIP](https://github.com/taitang7711/rammap-rs/releases/download/v0.3.2/RAMMapRS-0.3.2-x64-portable.zip) — gồm `rammap-rs.exe` và `rammap-cli.exe`.
-- [Tất cả file của bản v0.3.2](https://github.com/taitang7711/rammap-rs/releases/tag/v0.3.2), có kèm `SHA256SUMS-v0.3.2.txt`.
+- [Bộ cài MSI x64](https://github.com/taitang7711/rammap-rs/releases/download/v0.3.3/RAMMapRS-0.3.3-x64.msi) — khuyến nghị.
+- [Bản portable ZIP](https://github.com/taitang7711/rammap-rs/releases/download/v0.3.3/RAMMapRS-0.3.3-x64-portable.zip) — gồm `rammap-rs.exe` và `rammap-cli.exe`.
+- [Tất cả file của bản v0.3.3](https://github.com/taitang7711/rammap-rs/releases/tag/v0.3.3), có kèm `SHA256SUMS-v0.3.3.txt`.
+
+Bộ cài MSI tự động tạo shortcut Desktop/Start Menu và mở ứng dụng ngay sau khi cài đặt xong.
 
 ## Build
 
@@ -74,10 +76,10 @@ Chạy nhanh:
 Đóng gói MSI (WiX 5):
 
 ```powershell
-wix build installer\Product.wxs `
+wix build installer\Product.wxs -platform x64 `
   -d ExePath=target\release\rammap-rs.exe `
   -d IconPath=assets\rammap.ico `
-  -o RAMMapRS-0.3.2-x64.msi
+  -o RAMMapRS-0.3.3-x64.msi
 ```
 
 ## Cấu hình
@@ -88,8 +90,8 @@ Khoá registry `HKCU\Software\RamMapRs`: `AutoRefresh`, `Interval` (giây), `Pau
 
 - `docs/FINAL-EVIDENCE.md` — 25 vòng test, bảng 32 chức năng/minh chứng.
 - `docs/REPORT.md` — báo cáo reverse-engineering RAMMap v1.63.
-- `docs/EVIDENCE-*-030.txt`, `docs/gui-selftest-030.txt`, `docs/gui-selftest-v031.txt`, `docs/gui-selftest-v032.txt`, `docs/RELEASE-NOTES-v0.3.1.md`, `docs/RELEASE-NOTES-v0.3.2.md`, `docs/SHA256SUMS-v0.3.2.txt` — log/minh chứng kiểm thử thật.
-- `shots/` — ảnh giao diện 1180×780 (VI/EN, drawer, schedule, dark/light), ảnh đối chiếu `compare.png`, ảnh QA trang docs `docs-v032-desktop.png` / `docs-v032-mobile.png`.
+- `docs/EVIDENCE-*-030.txt`, `docs/gui-selftest-030.txt`, `docs/gui-selftest-v031.txt`, `docs/gui-selftest-v032.txt`, `docs/gui-selftest-v033.txt`, `docs/RELEASE-NOTES-v0.3.1.md`, `docs/RELEASE-NOTES-v0.3.2.md`, `docs/RELEASE-NOTES-v0.3.3.md`, `docs/SHA256SUMS-v0.3.2.txt`, `docs/SHA256SUMS-v0.3.3.txt` — log/minh chứng kiểm thử thật.
+- `docs/shots/` — ảnh giao diện 1180×780 (VI/EN, drawer, schedule, dark/light), ảnh đối chiếu `compare.png`, ảnh QA trang docs `docs-v032-desktop.png` / `docs-v032-mobile.png`.
 - `assets/icon-preview.png` — thang icon 16→256 px.
 
 ## Giới hạn

@@ -192,7 +192,7 @@ impl App {
         let chip = R::new(tx + brand_w, th / 2 - d.px(9.0), d.px(44.0), d.px(18.0));
         d.round(chip, d.px(9.0) as f32, p.panel_soft);
         d.stroke_round(chip, d.px(9.0) as f32, p.line_soft, 1.0);
-        d.text_center("v0.3.2", chip, d.f.caption, p.text_muted);
+        d.text_center("v0.3.3", chip, d.f.caption, p.text_muted);
 
         let bw = d.px(46.0);
         let buttons = [(ID_CLOSE, I_CLOSE, true), (ID_MAX, I_MAXIMIZE, false), (ID_MIN, I_MINIMIZE, false)];
